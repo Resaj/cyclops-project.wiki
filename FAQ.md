@@ -37,5 +37,14 @@ A medida que la lista vaya creciendo es probable que sea difícil encontrar preg
 # Sensores de distancia
 # Cámara
 # Carga del programa / firmware
+
+**¿Por qué no consigo cargar un programa desde el IDE de Arduino?**
+* En el menú herramientas, selecciona:
+  * Placa: "Arduino Nano"
+  * Procesador: "ATmega328P (Old Bootloader)" (A no ser que estés utilizando otro)
+  * Puerto: el correspondiente a tu Arduino
+* Si utilizas Windows 10 es posible que tengas que ejecutar el IDE de Arduino como administrador, pinchando con el botón derecho en el icono y seleccionando "Ejecutar como administrador"
+* Si utilizas MAC OS, sigue [este tutorial](https://bricolabs.cc/wiki/guias/mac_os_y_ch340) para que el PC reconozca el CH340 de la Arduino Nano
+
 # Programa de test
 # Programa de seguimiento de línea
