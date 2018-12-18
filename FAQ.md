@@ -40,9 +40,13 @@ La razón por la que se ha decidido utilizar el conector de balanceo es porque s
 
 **¿Para qué sirve el diodo 1N4001 del monitor / divisor de batería?**
 
+![Monitor / divisor de batería](https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Divisor%20bat.png)
+
+Partimos de que en un pin de la Arduino no pueden caer más de 5V ni menos de 0V porque si no se estropearía.
+
 El diodo D3 es un diodo de seguridad, para que el pin de la Arduino (BAT) no reciba más de 5V en caso de que haya algún problema en el divisor, como por ejemplo que se estropee la resistencia R6 que va a masa (llegaría la tensión VDD al pin, que equivale a hasta 8,4V con la batería totalmente cargada) o que se hayan soldado las resistencias equivocadas y le pueda llegar más tensión de 5V al pin.
 
-Por eso el diodo se coloca conectado con el cátodo a 5V, para que cuando el pin BAT sobrepase esa tensión, el diodo conmute de estar en corte a conducir y establezca la tensión máxima permitida a 5V, evitando que la Arduino se dañe. Realmente la tensión que cae en el pin es los 5V más la tensión de codo del diodo, que es muy baja.
+Por eso el diodo se coloca conectado con el cátodo a 5V, para que cuando el pin BAT sobrepase esa tensión, el diodo conmute de estar en corte a conducir y establezca la tensión máxima permitida a 5V, evitando que la Arduino se dañe. Realmente la tensión que caería en el pin es los 5V más la tensión de codo del diodo, que es muy baja.
 
 Adicionalmente se puede colocar otro diodo entre el pin BAT y masa (con el ánodo conectado a masa) por sea caso la tensión del pin bajase de 0V, pero como no trabajamos con tensiones negativas y suponemos que no va a soldar nadie el conector de alimentación del revés al estar dibujado en la PCB, no es necesario.
 
