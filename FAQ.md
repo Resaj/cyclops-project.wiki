@@ -25,6 +25,12 @@ A medida que la lista vaya creciendo es probable que sea difícil encontrar preg
 
 # Arduino Nano
 
+**¿Sirve la Arduino Nano con el microcontrolador ATmega168?**
+
+Sí, siempre y cuando tenga memoria suficiente como para albergar el programa que se desea cargar. 
+
+A la hora de cargar el programa deberás tener en cuenta que en el menú de herramientas del IDE de Arduino hay que seleccionar el procesador ATmega168.
+
 # Conversor DC-DC
 
 # Batería lipo
