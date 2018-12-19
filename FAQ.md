@@ -25,7 +25,7 @@ A medida que la lista vaya creciendo es probable que sea difícil encontrar preg
 
 # Arduino Nano
 
-**¿Sirve la Arduino Nano con el microcontrolador ATmega168?**
+### ¿Sirve la Arduino Nano con el microcontrolador ATmega168?
 
 Sí, siempre y cuando tenga memoria suficiente como para albergar el programa que se desea cargar. 
 
@@ -35,7 +35,7 @@ A la hora de cargar el programa deberás tener en cuenta que en el menú de herr
 
 # Batería lipo
 
-**¿Por qué se alimenta el robot a través del conector de balanceo de la batería?**
+### ¿Por qué se alimenta el robot a través del conector de balanceo de la batería?
 
 En teoría no debería hacerse, pero los cables del conector de balanceo de las baterías que estamos utilizando soportan perfectamente la corriente que pasa a través de ellos para alimentar todo el robot (aproximadamente 4 amperios).
 La razón por la que se ha decidido utilizar el conector de balanceo es porque se puede encontrar su conector macho correspondiente para soldar en la PCB directamente, mientras que para el de potencia habría que soldar un cable y dejar el conector colgando.
@@ -44,7 +44,7 @@ La razón por la que se ha decidido utilizar el conector de balanceo es porque s
 
 # Circuito de monitorización de batería
 
-**¿Para qué sirve el diodo 1N4001 del monitor / divisor de batería?**
+### ¿Para qué sirve el diodo 1N4001 del monitor / divisor de batería?
 
 <img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Divisor%20bat.png" width="400">
 
@@ -58,7 +58,7 @@ Adicionalmente se puede colocar otro diodo entre el pin BAT y masa (con el ánod
 
 # Motores
 
-**¿Por qué suena raro o no gira el motor? ¿Es posible que el motor esté estropeado?**
+### ¿Por qué suena raro o no gira el motor? ¿Es posible que el motor esté estropeado?
 
 * El disco del encoder, acoplado al eje trasero del motor, puede estar rozando los pines del motor o algún componente cercano al girar.
 * Si el soporte de motores es la versión impresa, puede que haya algún defecto de la impresión por el que esté rozando internamente con la reductora del motor. Para saber si puede ser eso hay que quitar la sujeción y ver si sigue haciendo el mismo ruido.
@@ -69,7 +69,7 @@ Adicionalmente se puede colocar otro diodo entre el pin BAT y masa (con el ánod
 
 # Ruedas y apoyos
 
-**¿Por qué se utilizan tornillos para apoyar el morro?**
+### ¿Por qué se utilizan tornillos para apoyar el morro?
 
 * Para aligerar peso en el morro respecto a la utilización de una rueda adicional. Se minimiza el efecto de cabeceo en las curvas.
 * Porque el rozamiento de un par de tornillos con los circuitos de lona de PVC es despreciable, y más aún si los tornillos son de plástico. Pero conviene que sean de cabeza redondeada y no avellanada para que no se enganchen si la línea se hiciese con cinta aislante.
@@ -87,7 +87,7 @@ Adicionalmente se puede colocar otro diodo entre el pin BAT y masa (con el ánod
 
 # Carga del programa / firmware
 
-**¿Por qué no consigo cargar un programa desde el IDE de Arduino?**
+### ¿Por qué no consigo cargar un programa desde el IDE de Arduino?
 
 * En el menú herramientas, selecciona:
   * Placa: "Arduino Nano"
