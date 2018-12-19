@@ -52,6 +52,13 @@ Adicionalmente se puede colocar otro diodo entre el pin BAT y masa (con el ánod
 
 # Motores
 
+**¿Por qué suena raro o no gira el motor? ¿Es posible que el motor esté estropeado?**
+
+* El disco del encoder, acoplado al eje trasero del motor, puede estar rozando los pines del motor o algún componente cercano al girar.
+* Si el soporte de motores es la versión impresa, puede que haya algún defecto de la impresión por el que esté rozando internamente con la reductora del motor. Para saber si puede ser eso hay que quitar la sujeción y ver si sigue haciendo el mismo ruido.
+* Si el motor se ha usado con demasiados movimientos bruscos a lo largo de bastante tiempo es posible que las escobillas se hayan carbonizado. Un síntoma de ello es que el motor sea capaz de girar en un sentido pero no en el otro, e incluso que a veces gire y a veces no. En ese caso convendría cambiarlo por otro nuevo.
+* Quizá las correcciones aplicadas al motor en la programación sean bastante bruscas y el motor vibre en exceso, lo cual acorta su vida útil. Conviene no subir demasiado las constantes del PID. Para saber si es éste el motivo del ruido se puede desconectar el motor y alimentar con una fuente constante de tensión a 6V, sin PWM.
+
 # Soportes de motores
 
 # Ruedas y apoyos
