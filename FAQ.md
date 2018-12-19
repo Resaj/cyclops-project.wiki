@@ -40,7 +40,7 @@ La razón por la que se ha decidido utilizar el conector de balanceo es porque s
 
 **¿Para qué sirve el diodo 1N4001 del monitor / divisor de batería?**
 
-![Monitor / divisor de batería](https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Divisor%20bat.png)
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Divisor%20bat.png" width="400">
 
 Partimos de que en un pin de la Arduino no pueden caer más de 5V ni menos de 0V porque si no se estropearía.
 
