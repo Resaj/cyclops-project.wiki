@@ -63,6 +63,12 @@ Adicionalmente se puede colocar otro diodo entre el pin BAT y masa (con el ánod
 
 # Ruedas y apoyos
 
+**¿Por qué se utilizan tornillos para apoyar el morro?**
+
+* Para aligerar peso en el morro respecto a la utilización de una rueda adicional. Se minimiza el efecto de cabeceo en las curvas.
+* Porque el rozamiento de un par de tornillos con los circuitos de lona de PVC es despreciable, y más aún si los tornillos son de plástico. Pero conviene que sean de cabeza redondeada y no avellanada para que no se enganchen si la línea se hiciese con cinta aislante.
+* Porque son mucho más baratos que una rueda. Cyclops-Project está pensado para facilitar la adquisición de un kit velocista o de carreras a un bajo coste.
+
 # Encoders
 
 # Bluetooth
