@@ -33,6 +33,18 @@ A la hora de cargar el programa deberás tener en cuenta que en el menú de herr
 
 # Conversor DC-DC
 
+### ¿Por qué se utiliza un conversor DC-DC en vez de aprovechar el regulador de 5V de la Arduino?
+
+Porque en caso de alimentar un robot completo con sensores de línea, de distancia, cámara, bluetooth... es probable que el regulador de la Arduino no aporte suficiente corriente a todo el sistema y el robot no funcione correctamente e incluso se resetee.
+
+El conversor DC-DC empleado es capaz de aportar 3A a su salida.
+
+### ¿Puedo no poner el conversor DC-DC?
+
+Sí, siempre y cuando no sobrepases la corriente máxima que es capaz de aportar el regulador de la Arduino. Debes tener en cuenta la corriente que va a necesitar el robot para alimentar todos sus periféricos.
+
+Si sólo tienes el kit básico con bluetooth no es necesario el DC-DC. En caso de no querer ponerlo deberás puentear los pines del jumper JP1 que hay junto al zócalo de la Arduino.
+
 # Batería lipo
 
 ### ¿Por qué se alimenta el robot a través del conector de balanceo de la batería?
