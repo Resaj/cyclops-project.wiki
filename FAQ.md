@@ -77,6 +77,12 @@ Adicionalmente se puede colocar otro diodo entre el pin BAT y masa (con el ánod
 * Si el motor se ha usado con demasiados movimientos bruscos a lo largo de bastante tiempo es posible que las escobillas se hayan carbonizado. Un síntoma de ello es que el motor sea capaz de girar en un sentido pero no en el otro, e incluso que a veces gire y a veces no. En ese caso convendría cambiarlo por otro nuevo.
 * Quizá las correcciones aplicadas al motor en la programación sean bastante bruscas y el motor vibre en exceso, lo cual acorta su vida útil. Conviene no subir demasiado las constantes del PID. Para saber si es éste el motivo del ruido se puede desconectar el motor y alimentar con una fuente constante de tensión a 6V, sin PWM.
 
+### ¿Sirven unos motores que tengan diferente reductora que la que se utiliza en los kits distribuidos?
+
+Sí, sirve cualquier micro motor igual en apariencia a los originales y que encaje en el soporte diseñado, pero hay que tener en cuenta que la velocidad y la fuerza del motor no serán las mismas, por lo que habrá que modificar la velocidad y las constantes del PID en la programación. Los algoritmos programados no se modifican.
+
+Además, el chasis de Cyclops está pensado para poder adaptar el robot a diferentes pruebas, que pueden ser más lentas o rápidas en función del circuito. En ese caso puede interesar cambiar los motores por otros con diferente reductora.
+
 # Soportes de motores
 
 # Ruedas y apoyos
