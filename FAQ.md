@@ -85,6 +85,20 @@ Además, el chasis de Cyclops está pensado para poder adaptar el robot a difere
 
 # Soportes de motores
 
+### ¿Por qué se deforman los soportes de motores?
+
+Se debe al calor disipado por los motores. Puede ser por:
+* Correcciones bruscas en el seguimiento de línea que obligan a los motores a corregir constantemente por tener unas constantes altas en el PID.
+* Motores de la primera conjunta de kits distribuídos, que se calientan con más facilidad. Casi todos se distribuyeron con la versión 1 de la Main_board.
+
+Los soportes de motores que habitualmente se emplean en este kit están impresos en 3D, concretamente en PLA. Si el motor se calienta demasiado (a partir de 60 grados para PLA) es posible que termine deformando o derritiendo el soporte.
+
+Para evitar la deformación de los soportes se puede:
+* Imprimir los soportes en ABS.
+* Cambiar los soportes por unos comerciales de Pololu.
+* Sustituir los motores por otros de mejor calidad.
+* Disminuir las constantes del PID, sobretodo la Kp, para no estresar los motores con demasiadas correcciones.
+
 # Ruedas y apoyos
 
 ### ¿Por qué se utilizan tornillos para apoyar el morro?
