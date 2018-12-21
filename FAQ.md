@@ -113,6 +113,19 @@ Para evitar la deformación de los soportes se puede:
 
 # Sensores de línea
 
+### ¿Cómo sé si un sensor de línea está estropeado?
+
+Que un sensor de línea no funcione puede deberse a muchas cosas, pero para saber si realmente el sensor está estropeado realiza las siguientes comprobaciones:
+* Enfoca con la cámara del móvil a los sensores de línea mientras el robot está encendido. La cámara es capaz de ver la luz infrarroja del sensor. Si el led del sensor emite luz, no estará estropeado.
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Luz%20CNY70.jpg" width="500">
+
+* Si el sensor no luce comprueba que el polímetro es capaz de reconocer el led. Para ello, con el robot apagado y el polímetro en la posición que señala el diodo, sitúa la sonda roja en el ánodo del led y la negra en el cátodo (observar imagen con el sensor 1 como ejemplo). Si el sensor está bien debería dar un número positivo que se corresponderá con la Vf del led, que en el caso del CNY70 ronda algo más de 1V.
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Comprobar%20CNY70%20(1).jpg" width="470"> <img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Comprobar%20CNY70%20(2).jpg" width="470">
+
+Lo lógico es que si algún sensor no funciona, tampoco lo haga uno de los sensores adyacentes. Esto es porque están alimentados con los leds en serie, agrupados de dos en dos (el 1 con el 2; el 3 con el 4; el 5 con el 6).
+
 ### ¿Por qué los leds de los sensores de línea comparten alimentación entre ellos?
 
 Para disminuir la potencia consumida y no estresar innecesariamente al dispositivo que esté entregando la alimentación. La desventaja de esto es que si el led de un sensor se estropea, deja de funcionar también el que comparte alimentación con él.
