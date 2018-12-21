@@ -113,6 +113,16 @@ Para evitar la deformación de los soportes se puede:
 
 # Sensores de línea
 
+### ¿Por qué los leds de los sensores de línea comparten alimentación entre ellos?
+
+Para disminuir la potencia consumida y no estresar innecesariamente al dispositivo que esté entregando la alimentación. La desventaja de esto es que si el led de un sensor se estropea, deja de funcionar también el que comparte alimentación con él.
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Esquema%20CNY70.png" width="1000">
+
+Para los CNY70, según el fabricante puede caer una Vf de hasta 1,6V en el led, aunque la Vf típica es de 1,25V. En el robot la alimentación es de 5V, por lo que en teoría podríamos llegar a poner hasta 3 sensores con sus leds en serie. Ésto correspondería a una suma máxima de sus Vf de 4,8V, pero es un valor demasiado cercano a 5V, por lo que es mejor no arriesgar y poner solamente 2 sensores compartiendo alimentación. De esta manera tendremos 3 grupos de 2 sensores cada uno para la placa Sensor_board.
+
+Ahora, suponiendo una Vf típìca de 1,25V para los leds, tendremos que la corriente entregada será la If típica (50mA) multiplicada por el número de grupos de sensores (3). Serían 150mA, frente a los 300mA que hubiera supuesto el hecho de alimentar los sensores individualmente. Por tanto, estamos ahorrando 150mA de ser entregados por la alimentación, alargando también un poco la duración de la batería.
+
 # Sensores de distancia
 
 # Cámara
