@@ -17,9 +17,7 @@ A medida que la lista vaya creciendo es probable que sea difícil encontrar preg
 * Sensores de línea
 * Sensores de distancia
 * Cámara
-* Carga del programa / firmware
-* Programa de test
-* Programa de seguimiento de línea
+* Programación / firmware
 
 ***
 
@@ -156,7 +154,7 @@ Ahora, suponiendo una Vf típìca de 1,25V para los leds, tendremos que la corri
 
 # Cámara
 
-# Carga del programa / firmware
+# Programación / firmware
 
 ### ¿Por qué no consigo cargar un programa desde el IDE de Arduino?
 
@@ -170,7 +168,3 @@ Ahora, suponiendo una Vf típìca de 1,25V para los leds, tendremos que la corri
 ### ¿Puedo cargar el firmware por bluetooth?
 
 Sí, se puede, pero para ello tienes que cambiar el bootloader de tu Arduino. Al final del [tutorial 4](https://github.com/Resaj/cyclops-project/blob/master/manuals/Tutorial%204%20-%20Configuraci%C3%B3n%20del%20bluetooth%20HC-05.pdf) se indican las instrucciones a seguir para poder llevarlo a cabo. Es muy aconsejable si pretendes hacer muchas pruebas y carga del programa con el robot sobre la pista, sin siquiera tener que tocarlo.
-
-# Programa de test
-
-# Programa de seguimiento de línea
