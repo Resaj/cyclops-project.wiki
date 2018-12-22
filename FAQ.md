@@ -111,6 +111,22 @@ Para evitar la deformación de los soportes se puede:
 
 # Bluetooth
 
+### ¿Para qué sirve el diodo del bluetooth?
+
+En la versión 2 de la Main_board se incluye un diodo tal y como muestra la siguiente figura:
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Esquema%20bluetooth.png" width="470">
+
+donde las señales BT_Tx y BT_Rx se conectan directamente a Rx y Tx de la Arduino, respectivamente.
+
+Debido a la limitación de pines disponibles se ha decidido compartir la UART entre el bluetooth y el USB de carga por cable. Para que pueda haber comunicación tanto por cable como por bluetooth, la conexión de los pines del bluetooth con la Arduino es la misma que entre el CH340G y la Arduino, es decir, que los pines Tx del bluetooth y el CH340G coinciden, al igual que los pines de Rx:
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Esquema%20UART.jpg" width="650">
+
+El diodo D4 da prioridad a la transmisión del CH340G frente a la del bluetooth, de tal manera que permite mantener conectado el bluetooth durante la carga por cable sin que haya conflicto entre ambos.
+
+Una vez se desconecta el cable del USB, el bluetooth tiene control sobre la UART.
+
 # Sensores de línea
 
 ### ¿Cómo sé si un sensor de línea está estropeado?
