@@ -167,6 +167,10 @@ Ahora, suponiendo una Vf típìca de 1,25V para los leds, tendremos que la corri
 * Si utilizas Windows 10 es posible que tengas que ejecutar el IDE de Arduino como administrador, pinchando con el botón derecho en el icono y seleccionando "Ejecutar como administrador"
 * Si utilizas MAC OS, sigue [este tutorial](https://bricolabs.cc/wiki/guias/mac_os_y_ch340) para que el PC reconozca el CH340 de la Arduino Nano
 
+### ¿Puedo cargar el firmware por bluetooth?
+
+Sí, se puede, pero para ello tienes que cambiar el bootloader de tu Arduino. Al final del [tutorial 4](https://github.com/Resaj/cyclops-project/blob/master/manuals/Tutorial%204%20-%20Configuraci%C3%B3n%20del%20bluetooth%20HC-05.pdf) se indican las instrucciones a seguir para poder llevarlo a cabo. Es muy aconsejable si pretendes hacer muchas pruebas y carga del programa con el robot sobre la pista, sin siquiera tener que tocarlo.
+
 # Programa de test
 
 # Programa de seguimiento de línea
