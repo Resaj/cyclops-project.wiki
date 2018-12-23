@@ -105,6 +105,14 @@ Para evitar la deformación de los soportes se puede:
 * Porque el rozamiento de un par de tornillos con los circuitos de lona de PVC es despreciable, y más aún si los tornillos son de plástico. Pero conviene que sean de cabeza redondeada y no avellanada para que no se enganchen si la línea se hiciese con cinta aislante.
 * Porque son mucho más baratos que una rueda. Cyclops-Project está pensado para facilitar la adquisición de un kit velocista o de carreras a un bajo coste.
 
+### ¿Cómo puedo mejorar la adherencia de las ruedas?
+
+Las ruedas de Cyclops están pensadas para abaratar los costes del kit sin quitar prestaciones de velocidad. Con ellas es posible alcanzar más de 2,5m/s, teniendo en cuenta la reductora de los motores que se han seleccionado.
+
+En competición se suelen emplear ruedas más anchas y con mayor adherencia. Si no quieres cambiar las ruedas puedes forrarlas con trozos de globo cortados transversalmente, quedando en forma de aros cortados. Deben quedar tensos, pero no vale cualquier globo; notarás al tacto que unos agarran más que otros.
+
+Otra opción de ruedas es el cambio por unas de espuma. Son de competición de mini-z y necesitan adherente para que puedan agarrar mejor en el PVC que se utiliza normalmente para hacer los circuitos.
+
 # Encoders
 
 # Bluetooth
