@@ -168,3 +168,11 @@ Ahora, suponiendo una Vf típìca de 1,25V para los leds, tendremos que la corri
 ### ¿Puedo cargar el firmware por bluetooth?
 
 Sí, se puede, pero para ello tienes que cambiar el bootloader de tu Arduino. Al final del [tutorial 4](https://github.com/Resaj/cyclops-project/blob/master/manuals/Tutorial%204%20-%20Configuraci%C3%B3n%20del%20bluetooth%20HC-05.pdf) se indican las instrucciones a seguir para poder llevarlo a cabo. Es muy aconsejable si pretendes hacer muchas pruebas y carga del programa con el robot sobre la pista, sin siquiera tener que tocarlo.
+
+### ¿Qué significan los valores (120+82)/120 en la programación? ¿De dónde salen?
+
+120 y 82 son los valores de las resistencias del divisor de la batería en kiloOhmios. Al ser una división de dos factores no es necesario multiplicarlos por 1000, porque se anularán entre numerador y denominador. Pero estos valores deben ser altos, del rango de kiloOhmios, para minimizar la corriente que pase por el divisor resistivo
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Divisor%20bat.png" width="400">
+
+Como la batería tiene 8,4V máximo (VDD en la imagen), hay que bajarlo a 5V máximo (en BAT) con un divisor para no quemar el pin de la Arduino, que admite hasta 5V, siendo 120k y 82k los valores que he calculado.
