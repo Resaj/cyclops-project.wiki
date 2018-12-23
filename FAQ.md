@@ -29,6 +29,14 @@ Sí, siempre y cuando tenga memoria suficiente como para albergar el programa qu
 
 A la hora de cargar el programa deberás tener en cuenta que en el menú de herramientas del IDE de Arduino hay que seleccionar el procesador ATmega168.
 
+### ¿A qué tensión debería estar el pin Vin de la Arduino?
+
+En caso de que no hayas utilizado el conversor DC-DC de 5V para alimentar la Arduino y sus periféricos, habrás tenido que soldar el jumper JP1. Por lo tanto, el pin Vin de la Arduino estará a la tensión de la batería, que son 8,4V máximo, y el pin de +5V será una salida de alimentación para el resto de circuitos. En la siguiente imagen puede verse el esquema de alimentación:
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Entrada%20y%20Arduino.png" width="1000">
+
+Pero si has empleado el DC-DC habrás tenido que dejar sin soldar el jumper JP1. Entonces Vin queda al aire, sin nada conectado, pero en la práctica le llegará una tensión de retorno procedente del pin +5V a través del regulador de 5V inutilizado de la Arduino. En este caso el pin +5V de la Arduino es una entrada de alimentación.
+
 # Conversor DC-DC
 
 ### ¿Por qué se utiliza un conversor DC-DC en vez de aprovechar el regulador de 5V de la Arduino?
