@@ -168,6 +168,17 @@ Ahora, suponiendo una Vf típìca de 1,25V para los leds, tendremos que la corri
 
 # Sensores de distancia
 
+### ¿Por qué detectan algo los sensores de distancia si no hay nada delante?
+
+Cuando el robot está corriendo sobre la pista es posible que encuentre obstáculos "inexistentes". Puede ser por:
+* Arrugas en la pista
+* Obstáculos cercanos que no nos hayamos dado cuenta de que estaban ahí. El robot llega a detectar hasta 80cm con su sensor frontal y 35cm con los laterales.
+* El sensor que detecta está demasiado inclinado hacia abajo y ve el suelo.
+
+Para solucionarlo asegúrate de que la pista esté lisa, que no haya obstáculos cercanos (paredes, patas de sillas o mesas,...) y que el los sensores estén bien encajados en el soporte. De esta manera no debería haber problemas de detección. Pero si aún así siguiese viendo el suelo, puedes [imprimir unas viseras](https://github.com/Resaj/cyclops-project/blob/master/hw/FreeCAD/Visera%20sensor%20de%20distancia.stl) para los sensores GP2Y que tapan la visión con el suelo.
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Visera.jpg" width="600">
+
 # Cámara
 
 # Programación / firmware
