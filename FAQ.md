@@ -17,6 +17,7 @@ A medida que la lista vaya creciendo es probable que sea difícil encontrar preg
 * Sensores de línea
 * Sensores de distancia
 * Cámara
+* Montaje del robot
 * Programación / firmware
 
 ***
@@ -192,6 +193,16 @@ Es posible que queramos linealizar la función de tensión-voltaje para poder ha
 Para ello puedes recurrir a este otro [repositorio](https://github.com/Resaj/GP2D-GP2Y-function), donde se realiza una aproximación a una función lineal mediante una fórmula matemática.
 
 # Cámara
+
+# Montaje del robot
+
+### ¿Cómo sé qué valor tiene cada resistencia del kit?
+
+En primer lugar, nunca debes fiarte de los colores de las fotos del tutorial porque puede estar jugando una mala pasada el contraste de la pantalla o la calidad de la foto.
+
+Puedes medir los valores de resistencia con un polímetro, pero si no dispones de uno también puedes guiarte por las bandas de color. Hay diferentes "nomenclaturas" utilizadas por los fabricantes en función del número de bandas de color. Echa un vistazo a [esta web](http://www.toro-valle.com/resistencias/4-bandas.html), que seguro que te lo aclara, además de tener una calculadora para ver los valores.
+
+Si no te cuadran los colores, quizá sea porque tienes la resistencia dada la vuelta.
 
 # Programación / firmware
 
