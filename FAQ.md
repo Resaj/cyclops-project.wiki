@@ -136,6 +136,16 @@ Otra opción de ruedas es el cambio por unas de espuma. Son de competición de m
 
 # Bluetooth
 
+### ¿Por qué el bluetooth no se comunica con el ordenador?
+
+Que el led del bluetooth parpadee suele ser sinónimo de que no esté estropeado. En ese caso, si no se comunica con el ordenador revisa lo siguiente:
+
+* Si tienes la versión 2 de la Main_board revisa que hayas puesto el diodo D4. A veces la gente no pide el extra de bluetooth porque ya tiene un HC-05, pero luego se encuentra con que no tiene el diodo 1N4148
+* Selección de velocidad del bluetooth. En los tutoriales y programas es de 38400 para simplificar todo y no tener que ir variando porque es la velocidad de programación mediante comandos AT del bluetooth HC-05
+* Selección de velocidad (BAUDRATE) en el programa cargado en la Arduino. Para la UART del bluetooth debe ser la misma que la programada mediante comandos AT en el bluetooth
+* Sincronización del bluetooth en el ordenador para que sea detectado posteriormente. Es el primer paso antes de intentar conectar a través de un terminal
+* Selección de velocidad en el terminal con el que se intente comunicar, como por ejemplo Monitor Serial del IDE de Arduino. Debe ser la misma que la de los puntos anteriores
+
 ### ¿Para qué sirve el diodo del bluetooth?
 
 En la versión 2 de la Main_board se incluye un diodo tal y como muestra la siguiente figura:
