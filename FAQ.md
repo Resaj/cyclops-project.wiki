@@ -38,6 +38,16 @@ En caso de que no hayas utilizado el conversor DC-DC de 5V para alimentar la Ard
 
 Pero si has empleado el DC-DC habrás tenido que dejar sin soldar el jumper JP1. Entonces Vin queda al aire, sin nada conectado, pero en la práctica le llegará una tensión de retorno procedente del pin +5V a través del regulador de 5V inutilizado de la Arduino. En este caso el pin +5V de la Arduino es una entrada de alimentación.
 
+### He soldado los conectores cortos de la Arduino y ahora quiero añadir el extra de sensores. ¿Cómo hago para alargarle los pines a la Arduino?
+
+Por compatibilidad del diseño sin tener que desconectar la Arduino cada vez que se quiera cargar por cable hubo que elevarla con conectores macho de pines alargados, ya que los sensores de distancia bloqueaban el conector mini USB de la Arduino Nano.
+
+Para no tener dos Arduinos con diferentes conectores macho puedes utilizar como adaptadores estos conectores hembra típicos de Arduino Uno para apilar shields:
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Conector%20Arduino%20Uno.jpg" width="400">
+
+Tienen el mismo paso de 2,54mm y unos pines de 11mm de largo. Puedes encontrarlos en las tiras que se necesitan de 15 pines en Aliexpress.
+
 # Conversor DC-DC
 
 ### ¿Por qué se utiliza un conversor DC-DC en vez de aprovechar el regulador de 5V de la Arduino?
