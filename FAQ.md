@@ -19,6 +19,7 @@ A medida que la lista vaya creciendo es probable que sea difícil encontrar preg
 * Cámara
 * Montaje del robot
 * Programación / firmware
+* Seguimiento de línea
 
 ***
 
@@ -126,7 +127,7 @@ Para evitar la deformación de los soportes se puede:
 
 ### ¿Cómo puedo mejorar la adherencia de las ruedas?
 
-Las ruedas de Cyclops están pensadas para abaratar los costes del kit sin quitar prestaciones de velocidad. Con ellas es posible alcanzar más de 2,5m/s, teniendo en cuenta la reductora de los motores que se han seleccionado.
+Las ruedas de Cyclops están pensadas para abaratar los costes del kit sin quitar prestaciones de velocidad. Con ellas es posible alcanzar más de 2,5 m/s, teniendo en cuenta la reductora de los motores que se han seleccionado.
 
 En competición se suelen emplear ruedas más anchas y con mayor adherencia. Si no quieres cambiar las ruedas puedes forrarlas con trozos de globo cortados transversalmente, quedando en forma de aros cortados. Deben quedar tensos, pero no vale cualquier globo; notarás al tacto que unos agarran más que otros.
 
@@ -259,3 +260,14 @@ Los problemas que puede haber de hardware son muchos, tantos que no se pueden co
 * Funcionamiento correcto del periférico (que los leds y los sensores no estén fundidos, los motores estropeados, las resistencias del divisor mal soldadas...)
 * Integrados DIP-8 (multiplexor y expansor I2C) en sus posiciones correctas, que no estén intercambiados ni orientados incorrectamente (es bastante probable que eso haga que se quemen)
 * Que los integrados DIP-8 no estén quemados por sobrecalentamiento al soldar (en caso de que no se utilicen zócalos para montar los integrados DIP-8)
+
+# Seguimiento de línea
+
+### ¿Por qué el robot se sale de la línea?
+
+Si el robot es capaz de seguir la línea, el hecho de que la siga o se salga dependerá en general de los siguientes factores:
+* Velocidad del robot: está pensado para que se pueda acelerar en rectas, lo que conlleva tener unos motores sobredimensionados en velocidad y que no se puedan tomar las curvas de radio mínimo a una velocidad del 100%
+* Radio de las curvas: en las normativas clásicas de velocistas suele haber un radio mínimo de 40 cm
+* Adherencia de ruedas: de goma, espuma, silicona, poliuretano... cada rueda es diferente y no agarra igual para una determinada superficie. Este kit incorpora unas ruedas básicas de goma, pero se pueden mejorar siguiendo algunos consejos mencionados más arriba en el apartado de ruedas
+* Superficie del circuito: las ruedas no agarran igual en lona de PVC (suele ser la superficie típica de competición), papel, parqué, el suelo de la cocina...
+* Parámetros del PID: una kp demasiado baja hará que no siga la línea por tardar en responder; una ki demasiado alta hará oscilar el robot en curvas cerradas hasta que se salga; etc. Hay que conseguir una buena calibración del PID, que variará según los puntos anteriores
