@@ -246,3 +246,16 @@ Sí, se puede, pero para ello tienes que cambiar el bootloader de tu Arduino. Al
 <img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Divisor%20bat.png" width="400">
 
 Como la batería tiene 8,4V máximo (VDD en la imagen), hay que bajarlo a 5V máximo (en BAT) con un divisor para no quemar el pin de la Arduino, que admite hasta 5V, siendo 120k y 82k los valores que he calculado.
+
+### ¿Por qué algunos programas de test no funcionan?
+
+Si has seguido correctamente el [tutorial de primeras pruebas](https://github.com/Resaj/cyclops-project/blob/master/manuals/Tutorial%205%20-%20Primeras%20pruebas.pdf) no debería haber problemas de programación. Asegúrate de haber instalado la librería SoftWire indicada y especificado correctamente la velocidad de la UART, la dirección del expansor I2C, el sentido de los motores y el orden de los encoders. Si eso está bien, el problema debería ser de hardware.
+
+Los problemas que puede haber de hardware son muchos, tantos que no se pueden contemplar todos. En líneas generales comprueba lo siguiente:
+* Batería cargada (si alimentas por batería)
+* Funcionamiento correcto de la Arduino y sus pines cuando se carga un programa básico mientras está desconectada del robot
+* Conectividad entre los pines de la Arduino y los periféricos cuando está conectada en el robot
+* Compilación y carga correcta del programa
+* Funcionamiento correcto del periférico (que los leds y los sensores no estén fundidos, los motores estropeados, las resistencias del divisor mal soldadas...)
+* Integrados DIP-8 (multiplexor y expansor I2C) en sus posiciones correctas, que no estén intercambiados ni orientados incorrectamente (es bastante probable que eso haga que se quemen)
+* Que los integrados DIP-8 no estén quemados por sobrecalentamiento al soldar (en caso de que no se utilicen zócalos para montar los integrados DIP-8)
