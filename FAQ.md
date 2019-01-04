@@ -255,7 +255,7 @@ Si has seguido correctamente el [tutorial de primeras pruebas](https://github.co
 Los problemas que puede haber de hardware son muchos, tantos que no se pueden contemplar todos. En líneas generales comprueba lo siguiente:
 * Batería cargada (si alimentas por batería)
 * Funcionamiento correcto de la Arduino y sus pines cuando se carga un programa básico mientras está desconectada del robot
-* Conectividad entre los pines de la Arduino y los periféricos cuando está conectada en el robot
+* Conectividad entre los pines de la Arduino y los periféricos cuando está conectada en el robot. Pueden llegar a darse casos extremadamente raros como que los conectores hembra estén defectuosos y los pines de los distintos componentes del robot no lleguen a hacer contacto cuando están pinchados
 * Compilación y carga correcta del programa
 * Funcionamiento correcto del periférico (que los leds y los sensores no estén fundidos, los motores estropeados, las resistencias del divisor mal soldadas...)
 * Integrados DIP-8 (multiplexor y expansor I2C) en sus posiciones correctas, que no estén intercambiados ni orientados incorrectamente (es bastante probable que eso haga que se quemen)
