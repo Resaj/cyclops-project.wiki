@@ -57,7 +57,7 @@ Porque en caso de alimentar un robot completo con sensores de línea, de distanc
 
 El conversor DC-DC empleado es capaz de aportar 3A a su salida.
 
-### ¿Puedo no poner el conversor DC-DC?
+### ¿Puedo prescindir del conversor DC-DC?
 
 Sí, siempre y cuando no sobrepases la corriente máxima que es capaz de aportar el regulador de la Arduino. Debes tener en cuenta la corriente que va a necesitar el robot para alimentar todos sus periféricos.
 
