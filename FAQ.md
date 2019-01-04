@@ -101,7 +101,7 @@ Es posible que al soldar los pines de los motores, éstos giren del revés. Para
 
 Como a lo largo de las conjuntas se ha tenido que ir variando el modelo de motor por problemas con los distribuidores, el orden de pines no quedó totalmente establecido, por lo que quedó abierta la posibilidad de que cada uno soldase los pines C y M en el orden que quisiera. Ahora se está empezando a dar los buses de cables empalmados para que funcionen todos igual y no vayan los cables soldados directamente a la PCB:
 
-<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Bus%20motor.jpg" width="500">
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Bus%20motor.jpg" width="400">
 
 ### ¿Por qué suena raro o no gira el motor? ¿Es posible que el motor esté estropeado?
 
