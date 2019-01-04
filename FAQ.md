@@ -178,6 +178,13 @@ Que un sensor de línea no funcione puede deberse a muchas cosas, pero para sabe
 
 Lo lógico es que si algún sensor no funciona, tampoco lo haga uno de los sensores adyacentes. Esto es porque están alimentados con los leds en serie, agrupados de dos en dos (el 1 con el 2; el 3 con el 4; el 5 con el 6).
 
+### ¿Por qué los sensores de línea no leen?
+
+Principalmente puede deberse a las siguientes causas:
+* Sensor estropeado: revisa la pregunta anterior para comprobarlo
+* Resistencias mal puestas: ha habido casos de confusión entre las resistencias de 82 ohmios de los sensores y la de 82K del divisor de la batería. Intercambiarlas hace que dos de los sensores no funcionen y que el divisor sature a 5V
+* Malas soldaduras: revisar continuidad y repasar soldaduras
+
 ### ¿Por qué los leds de los sensores de línea comparten alimentación entre ellos?
 
 Para disminuir la potencia consumida y no estresar innecesariamente al dispositivo que esté entregando la alimentación. La desventaja de esto es que si el led de un sensor se estropea, deja de funcionar también el que comparte alimentación con él.
