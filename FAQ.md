@@ -57,6 +57,16 @@ Porque en caso de alimentar un robot completo con sensores de línea, de distanc
 
 El conversor DC-DC empleado es capaz de aportar 3A a su salida.
 
+### ¿Por qué hay que hacer el corte y soldar el jumper en el conversor DC-DC?
+
+Si has seguido los pasos indicados en el [tutorial 3](https://github.com/Resaj/cyclops-project/blob/master/manuals/Tutorial%203%20-%20Montaje%20del%20robot.pdf) para la adaptación del conversor DC-DC, verás que hay que cortar un jumper y soldar otro para obtener una tensión de 5V a su salida.
+
+Fijándonos con detenimiento, el conversor incorpora una resistencia diferente para cada posible salida de tensión fija (1.8V, 2.5V, 3.3V, 5V, 9V y 12V) y un potenciómetro para la salida variable (ADJ). Por defecto viene conectada la salida variable controlada por el potenciómetro, por lo que hay que cortar ese jumper para evitar establecer una salida de diferente tensión y que se queme la electrónica.
+
+Tras cortar el jumper ADJ, se sueldan los dos pines del jumper de 5V para tener una tensión de salida fija de 5V.
+
+Si tienes conectados dos jumpers, por ejemplo el ADJ y el de 5V, la tensión que aportará a su salida el DC-DC seguramente no sea ni la regulada con el potenciómetro, ni la de 5V, sino una combinación de ambas por tener el potenciómetro de ADJ en paralelo con la resistencia de 5V. Por eso hay que asegurarse de que el potenciómetro no va a influir en la salida de 5V cortando el jumper ADJ.
+
 ### ¿Puedo prescindir del conversor DC-DC?
 
 Sí, siempre y cuando no sobrepases la corriente máxima que es capaz de aportar el regulador de la Arduino. Debes tener en cuenta la corriente que va a necesitar el robot para alimentar todos sus periféricos.
