@@ -271,3 +271,14 @@ Si el robot es capaz de seguir la línea, el hecho de que la siga o se salga dep
 * Adherencia de ruedas: de goma, espuma, silicona, poliuretano... cada rueda es diferente y no agarra igual para una determinada superficie. Este kit incorpora unas ruedas básicas de goma, pero se pueden mejorar siguiendo algunos consejos mencionados más arriba en el apartado de ruedas
 * Superficie del circuito: las ruedas no agarran igual en lona de PVC (suele ser la superficie típica de competición), papel, parqué, el suelo de la cocina...
 * Parámetros del PID: una kp demasiado baja hará que no siga la línea por tardar en responder; una ki demasiado alta hará oscilar el robot en curvas cerradas hasta que se salga; etc. Hay que conseguir una buena calibración del PID, que variará según los puntos anteriores
+
+### ¿Cómo calibro el PID para seguir la línea?
+
+1. Pon Kp, Ki y Kd a cero
+2. Ve aumentando poco a poco Kp
+3. Cuando el robot empiece a cabecear, baja un poco el valor de Kp y déjalo fijo
+4. Realiza los pasos 2 y 3 para calibrar Ki y Kd
+
+La respuesta varía si se modifica la velocidad lineal del robot, por lo que habrá que hacer la calibración para cada una de las velocidades que se vayan a emplear.
+
+En el caso del seguimiento de línea no es imprescindible la utilización de la parte integral. Podría prescindirse de ella estableciendo Ki a cero.
