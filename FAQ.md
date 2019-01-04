@@ -88,6 +88,21 @@ Adicionalmente se puede colocar otro diodo entre el pin BAT y masa (con el ánod
 
 # Motores
 
+### ¿En qué orden sueldo / conecto los pines de motores y encoders?
+
+Es posible que al soldar los pines de los motores, éstos giren del revés. Para solucionarlo puedes cambiar el orden de los cables o modificar las variables en el programa, como se indica en el [tutorial 5](https://github.com/Resaj/cyclops-project/blob/master/manuals/Tutorial%205%20-%20Primeras%20pruebas.pdf). Igual pasa con los canales de los encoders. Si te fijas en el diseño de la PCB verás las iniciales C C G V M M junto a los conectores de los motores:
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Pines%20motores.png" width="1000">
+
+* C corresponde a un canal de encoder
+* G es masa
+* V es 5V
+* M corresponde a uno de los pines del motor
+
+Como a lo largo de las conjuntas se ha tenido que ir variando el modelo de motor por problemas con los distribuidores, el orden de pines no quedó totalmente establecido, por lo que quedó abierta la posibilidad de que cada uno soldase los pines C y M en el orden que quisiera. Ahora se está empezando a dar los buses de cables empalmados para que funcionen todos igual y no vayan los cables soldados directamente a la PCB:
+
+<img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Bus%20motor.jpg" width="500">
+
 ### ¿Por qué suena raro o no gira el motor? ¿Es posible que el motor esté estropeado?
 
 * El disco del encoder, acoplado al eje trasero del motor, puede estar rozando los pines del motor o algún componente cercano al girar.
