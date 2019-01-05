@@ -93,6 +93,16 @@ La razón por la que se ha decidido utilizar el conector de balanceo es porque s
 
 # Cargador de batería lipo
 
+### ¿Qué cargador necesito para la batería lipo?
+
+La norma principal, aparte de que sea un cargador de baterías lipo con conector de enchufe europeo, es que sea balanceado, es decir, que sea capaz de igualar la tensión entre todas las celdas de la batería para que no se descompensen entre ellas, lo cual podría hacer que se estropeara.
+
+Si vas a utilizar poco el cargador, quizá no compense comprar uno demasiado caro. [Este cargador por USB](https://hobbyking.com/es_es/7-4v-usb-charger.html?wrh_pdp=7) podría estar bien.
+
+Fíjate siempre en la corriente de salida y en el número de celdas de la batería a cargar. La corriente que aporte el cargador nunca debe superar la indicada en mAh en la batería.
+
+Si vas a utilizarlo a menudo y quieres controlar la corriente de carga y otros parámetros, puedes adquirir el imax b6. Este cargador suele venderse sin la fuente de alimentación, por lo que hay que comprarla aparte. Si te decides por el imax b6, ten en cuenta que puedes encontrar artículos [originales](https://hobbyking.com/es_es/imax-b6-50w-5a-charger-discharger-1-6-cells-genuine.html) y [copias](https://hobbyking.com/es_es/imax-b6-dc-charger-5a-50w-copy.html), que no tienen por qué dar las mismas prestaciones, aunque en apariencia son idénticos. Para las baterías que se suelen utilizar en Cyclops es más que suficiente con el cargador copia del imax b6.
+
 # Circuito de monitorización de batería
 
 ### ¿Para qué sirve el diodo 1N4001 del monitor / divisor de batería?
