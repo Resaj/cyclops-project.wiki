@@ -103,6 +103,8 @@ Fíjate siempre en la corriente de salida y en el número de celdas de la bater�
 
 Si vas a utilizarlo a menudo y quieres controlar la corriente de carga y otros parámetros, puedes adquirir el imax b6. Este cargador suele venderse sin la fuente de alimentación, por lo que hay que comprarla aparte. Si te decides por el imax b6, ten en cuenta que puedes encontrar artículos [originales](https://hobbyking.com/es_es/imax-b6-50w-5a-charger-discharger-1-6-cells-genuine.html) y [copias](https://hobbyking.com/es_es/imax-b6-dc-charger-5a-50w-copy.html), que no tienen por qué dar las mismas prestaciones, aunque en apariencia son idénticos. Para las baterías que se suelen utilizar en Cyclops es más que suficiente con el cargador copia del imax b6.
 
+Para más información sobre el uso del cargador imax b6 y el mantenimiento de las baterías lipo puedes acudir al [tutorial 1](https://github.com/Resaj/cyclops-project/blob/master/manuals/Tutorial%201%20-%20Bater%C3%ADas%20Lipo.pdf).
+
 # Circuito de monitorización de batería
 
 ### ¿Para qué sirve el diodo 1N4001 del monitor / divisor de batería?
