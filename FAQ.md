@@ -98,7 +98,7 @@ Adicionalmente se puede colocar otro diodo entre el pin BAT y masa (con el ánod
 
 # Motores
 
-### ¿En qué orden sueldo / conecto los pines de motores y encoders?
+### ¿En qué orden sueldo / conecto los cables de motores y encoders?
 
 Es posible que al soldar los pines de los motores, éstos giren del revés. Para solucionarlo puedes cambiar el orden de los cables o modificar las variables en el programa, como se indica en el [tutorial 5](https://github.com/Resaj/cyclops-project/blob/master/manuals/Tutorial%205%20-%20Primeras%20pruebas.pdf). Igual pasa con los canales de los encoders. Si te fijas en el diseño de la PCB verás las iniciales C C G V M M junto a los conectores de los motores:
 
@@ -113,7 +113,13 @@ Como a lo largo de las conjuntas se ha tenido que ir variando el modelo de motor
 
 <img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Bus%20motor.jpg" width="400">
 
-### ¿Por qué suena raro o no gira el motor? ¿Es posible que el motor esté estropeado?
+### ¿Por qué los motores no funcionan?
+
+En primer lugar asegúrate de haber conectado bien los cables del motor y de estar alimentando el robot a través de la batería, accionando el interruptor. Si lo alimentas por USB, con el interruptor apagado, los motores no se moverán aunque esté conectada la batería.
+
+Una vez descartada la alimentación e independientemente de si los motores giran en sentido correcto o no, los motores deberían funcionar al cargar el programa de test. Si no es así, revisa la pregunta siguiente sobre problemas de motor y la de "Por qué algunos programas de test no funcionan" del apartado de programación más abajo.
+
+### ¿Por qué suena raro el motor? ¿Es posible que el motor esté estropeado?
 
 * El disco del encoder, acoplado al eje trasero del motor, puede estar rozando los pines del motor o algún componente cercano al girar.
 * Si el soporte de motores es la versión impresa, puede que haya algún defecto de la impresión por el que esté rozando internamente con la reductora del motor. Para saber si puede ser eso hay que quitar la sujeción y ver si sigue haciendo el mismo ruido.
