@@ -75,6 +75,17 @@ Si sólo tienes el kit básico con bluetooth no es necesario el DC-DC. En caso d
 
 # Batería lipo
 
+### ¿Qué batería lipo debería ponerle al robot?
+
+Si aún no lo has hecho, comienza por leer el [tutorial 1](https://github.com/Resaj/cyclops-project/blob/master/manuals/Tutorial%201%20-%20Bater%C3%ADas%20Lipo.pdf) sobre baterías lipo.
+
+Los kits distribuidos suelen llevar [esta batería](https://hobbyking.com/en_us/turnigy-nano-tech-300mah-2s-45-90c-lipo-pack.html?wrh_pdp=7), pero si quieres adquirir otra por tu cuenta has de fijarte en varias características:
+* Número de celdas: 2S, para que aporte un máximo de 8,4V
+* Peso: si es demasiado pesada el robot llevará mucha inercia en las curvas, y si es demasiado ligera durara poco y/o aportará poca corriente
+* Corriente de salida en continua y en pico: mínimo aconsejable de 4 o 5A en continua para evitar problemas. Se puede recurrir al apartado de cálculo de parámetros del tutorial 1 para saber la corriente que aportará la batería seleccionada
+* Duración: en función de la duración que cada uno desee. Por ejemplo, en las competiciones de velocistas las rondas no duran más de 3 minutos y se suele cambiar la batería entre ronda y ronda. Estaría bien que aguantase un par de rondas (6 minutos) por tener un poco de margen. Se puede recurrir al apartado de cálculo de parámetros del tutorial 1 para saber la duración de la batería seleccionada
+* Conector: Es necesario que lleve el típico conector JST-XH blanco de carga balanceada para enchufarla al robot
+
 ### ¿Por qué se alimenta el robot a través del conector de balanceo de la batería?
 
 En teoría no debería hacerse, pero los cables del conector de balanceo de las baterías que estamos utilizando soportan perfectamente la corriente que pasa a través de ellos para alimentar todo el robot (aproximadamente 4 amperios).
