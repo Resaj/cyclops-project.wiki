@@ -195,6 +195,12 @@ Un encoder acoplado a un motor sirve para calcular la velocidad de éste y el n�
 
 En el caso de Cyclops, el encoder que incorporan los motores está formado por un disco de imanes y dos sensores de efecto hall (en cuadratura) que detectan su paso. De tal manera que cada vez que pasa un imán por delante del sensor, hace cambiar la señal de salida de 0 a 5V y viceversa, ya que los imanes adyacentes están colocados para emitir una polaridad opuesta. Así se consigue una señal cuadrada a la salida de cada sensor, de la cual pueden extraerse la velocidad de la rueda (a partir del periodo de la onda cuadrada o con la cuenta de pulsos en un determinado periodo de tiempo) y la distancia recorrida (proporcional al número de pulsos detectados).
 
+### ¿Para qué se necesitan los encoders en cuadratura?
+
+Un encoder simple puede aportar la velocidad y distancia recorridas por la rueda, pero no el sentido de giro. Es por eso por lo que se utilizan dos encoders en cuadratura, es decir, desfasados uno del otro 90º. Fijándose en la secuencia de 1's y 0's de ambas señales cuadradas se puede conocer el sentido de giro de la rueda.
+
+Con [este tutorial](https://www.luisllamas.es/arduino-encoder-rotativo/) podrás entender mejor el funcionamiento de los encoders en cuadratura.
+
 # Bluetooth
 
 ### ¿Por qué el bluetooth no se comunica con el ordenador?
