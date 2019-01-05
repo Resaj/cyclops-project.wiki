@@ -301,9 +301,18 @@ Los problemas que puede haber de hardware son muchos, tantos que no se pueden co
 
 # Seguimiento de línea
 
+### ¿Por qué el robot no es capaz de seguir la línea?
+
+En principio, si el robot pasa todos los test satisfactoriamente según lo indicado en el [tutorial 5](https://github.com/Resaj/cyclops-project/blob/master/manuals/Tutorial%205%20-%20Primeras%20pruebas.pdf), debería ser capaz de seguir la línea. Si no pasa los test, acude a la pregunta "Por qué algunos programas de test no funcionan", del apartado de programación.
+
+Posibles causas de que no siga la línea:
+* Los sensores están mal calibrados: sigue las indicaciones del [programa de seguimiento de línea](https://github.com/Resaj/cyclops-project/tree/master/fw/PID_seguimiento_linea). No levantes los sensores de la pista durante la calibración
+* La pista no es lo suficientemente homogénea y tiene manchas o reflejos que engañan a los sensores
+* Las constantes del PID no son las adecuadas: modifica Kp, Ki y Kd siguiendo las indicaciones de la pregunta "Cómo calibro el PID para seguir la línea" de este mismo apartado
+
 ### ¿Por qué el robot se sale de la línea?
 
-Si el robot es capaz de seguir la línea, el hecho de que la siga o se salga dependerá en general de los siguientes factores:
+Si el robot es capaz de reconocer y seguir la línea, el hecho de que la siga o se salga dependerá en general de los siguientes factores:
 * Velocidad del robot: está pensado para que se pueda acelerar en rectas, lo que conlleva tener unos motores sobredimensionados en velocidad y que no se puedan tomar las curvas de radio mínimo a una velocidad del 100%
 * Radio de las curvas: en las normativas clásicas de velocistas suele haber un radio mínimo de 40 cm
 * Adherencia de ruedas: de goma, espuma, silicona, poliuretano... cada rueda es diferente y no agarra igual para una determinada superficie. Este kit incorpora unas ruedas básicas de goma, pero se pueden mejorar siguiendo algunos consejos mencionados más arriba en el apartado de ruedas
