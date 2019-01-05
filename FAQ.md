@@ -189,6 +189,12 @@ Otra opción de ruedas es el cambio por unas de espuma. Son de competición de m
 
 # Encoders
 
+### ¿Para qué sirve un encoder?
+
+Un encoder acoplado a un motor sirve para calcular la velocidad de éste y el número de revoluciones transcurridas desde un determinado momento. Con los parámetros de la rueda y la reductora del motor podrá calcularse la velocidad y distancia recorrida por la rueda. Y teniendo en cuenta que el robot tiene dos ruedas con tracción diferencial se podrá calcular la velocidad lineal, la velocidad angular y la distancia recorrida por el robot. Es lo que se conoce como odometría.
+
+En el caso de Cyclops, el encoder que incorporan los motores está formado por un disco de imanes y dos sensores de efecto hall (en cuadratura) que detectan su paso. De tal manera que cada vez que pasa un imán por delante del sensor, hace cambiar la señal de salida de 0 a 5V y viceversa, ya que los imanes adyacentes están colocados para emitir una polaridad opuesta. Así se consigue una señal cuadrada a la salida de cada sensor, de la cual pueden extraerse la velocidad de la rueda (a partir del periodo de la onda cuadrada o con la cuenta de pulsos en un determinado periodo de tiempo) y la distancia recorrida (proporcional al número de pulsos detectados).
+
 # Bluetooth
 
 ### ¿Por qué el bluetooth no se comunica con el ordenador?
