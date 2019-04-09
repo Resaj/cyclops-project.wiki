@@ -233,7 +233,7 @@ Una vez se desconecta el cable del USB, el bluetooth tiene control sobre la UART
 
 ### ¿Cómo sé si un sensor de línea está estropeado?
 
-Que un sensor de línea no funcione puede deberse a muchas cosas, pero para saber si realmente el sensor está estropeado realiza las siguientes comprobaciones:
+Que un sensor de línea no funcione puede deberse a muchas cosas, pero para saber si realmente el sensor está estropeado realiza las siguientes comprobaciones, tomando como ejemplo la placa Sensors_board (válido también para Sensors_board_V2):
 * Enfoca con la cámara del móvil a los sensores de línea mientras el robot está encendido. La cámara es capaz de ver la luz infrarroja del sensor. Si el led del sensor emite luz, no estará estropeado.
 
 <img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Luz%20CNY70.jpg" width="500">
@@ -257,9 +257,9 @@ Para disminuir la potencia consumida y no estresar innecesariamente al dispositi
 
 <img src="https://raw.githubusercontent.com/Resaj/cyclops-project/master/images/Wiki/Esquema%20CNY70.png" width="1000">
 
-Para los CNY70, según el fabricante puede caer una Vf de hasta 1,6V en el led, aunque la Vf típica es de 1,25V. En el robot la alimentación es de 5V, por lo que en teoría podríamos llegar a poner hasta 3 sensores con sus leds en serie. Ésto correspondería a una suma máxima de sus Vf de 4,8V, pero es un valor demasiado cercano a 5V, por lo que es mejor no arriesgar y poner solamente 2 sensores compartiendo alimentación. De esta manera tendremos 3 grupos de 2 sensores cada uno para la placa Sensor_board.
+Para los CNY70, según el fabricante puede caer una Vf de hasta 1,6V en el led, aunque la Vf típica es de 1,25V. En el robot la alimentación es de 5V, por lo que en teoría podríamos llegar a poner hasta 3 sensores con sus leds en serie. Ésto correspondería a una suma máxima de sus Vf de 4,8V, pero es un valor demasiado cercano a 5V, por lo que es mejor no arriesgar y poner solamente 2 sensores compartiendo alimentación. De esta manera tendremos 3 grupos de 2 sensores cada uno para la placa Sensors_board (4 grupos para la placa Sensors_board_V2).
 
-Ahora, suponiendo una Vf típìca de 1,25V para los leds, tendremos que la corriente entregada será la If típica (50mA) multiplicada por el número de grupos de sensores (3). Serían 150mA, frente a los 300mA que hubiera supuesto el hecho de alimentar los sensores individualmente. Por tanto, estamos ahorrando 150mA de ser entregados por la alimentación, alargando también un poco la duración de la batería.
+Ahora, suponiendo una Vf típìca de 1,25V para los leds, tendremos que la corriente entregada será la If típica (50mA) multiplicada por el número de grupos de sensores. Serían 150mA para Sensors_board, frente a los 300mA que hubiera supuesto el hecho de alimentar los sensores individualmente. Por tanto, estamos ahorrando 150mA de ser entregados por la alimentación, alargando también un poco la duración de la batería.
 
 # Sensores de distancia
 
