@@ -5,7 +5,7 @@ En primer lugar, PID viene de las siglas Proporcional, Integral y Derivativo. Es
 
 ### ¿Qué regula cada componente del PID?
 * La parte proporcional determina el error cometido en un determinado instante. Resta la posición actual de la posición objetivo. En el caso del robot seguidor de línea, la posición objetivo sería el centro de la línea.
-* La parte integral realiza el sumatorio de todos los errores actual y pasados. Es muy útil cuando una perturbación impide que lleguemos a la posición objetivo. Podría darse el caso de que nuestro robot esté tomando una curva y la corrección de la parte proporcional no sea suficiente para centrarnos, de ahí que se emplee la parte integral. Sin embargo no suele ser muy útil para este tipo de robots, porque calibrar mal la parte integral o no limitarla haría que nuestro robot oscilase y perdiese la línea. Por eso muchas veces se anula la parte integral en estos casos.
+* La parte integral realiza el sumatorio de todos los errores actual y pasados. Es muy útil cuando una perturbación impide que lleguemos a la posición objetivo. Podría darse el caso de que nuestro robot esté tomando una curva y la corrección de la parte proporcional no sea suficiente para centrarnos, de ahí que se emplee la parte integral. Sin embargo no suele ser muy útil para este tipo de robots, porque calibrar mal la parte integral y no limitarla haría que nuestro robot oscilase a la salida de las curvas pronunciadas y perdiese la línea. Por eso muchas veces se anula la parte integral en estos casos.
 * La parte derivativa determina la diferencia entre el error actual y el anterior, es decir, la velocidad que lleva el error. Realiza una corrección para minimizar la inercia del sistema, de tal manera que cuando vamos a llegar a la posición objetivo, la parte derivativa aplica una corrección opuesta para disminuir la velocidad del error y frenar a tiempo para no pasar la posición objetivo.
 
 ### Ejemplo de implementación de un PID en un seguidor de línea:
@@ -13,13 +13,14 @@ Orientando el ejemplo a un robot seguidor de línea (dos motores a dos ruedas co
 
 Antes de poder aplicar el PID hay que obtener la posición del robot sobre la línea, ya que tenemos la información de cada sensor por separado. Para ello basta con hacer una media ponderada de los valores analógicos de los sensores:
 ``` C
-for(i = 0; i < N_sensores; i++)
+factor_posicion = 1000; // Es una constante alta para evitar trabajar con decimales
+for(i = 0; i < N_sensores; i++) // N_sensores = número de sensores que el robot lleva para leer la línea
 {
-    media += valor_sensor[i] * (i+1) * 1000;
+    media += valor_sensor[i] * (i + 1) * factor_posicion; 
     suma += valor_sensor[i];
 }
 posicion = media / suma; // Posición con el cero en el extremo
-position_linea = posicion - (N_sensores+1)*1000/2; // Para centrar la posición
+posicion_linea = posicion - (N_sensores + 1) * factor_posicion / 2; // Para centrar la posición
 ```
 
 Con la posición de la línea y siendo cero el valor central, ya es fácil calcular el error en el PID, que pueden salir tanto positivo como negativo:
@@ -30,26 +31,37 @@ derivativo = proporcional - proporcional_anterior; // Velocidad del error
 proporcional_anterior = proporcional; // Actualizar proporcional_anterior
 ```
 
-Y para aplicar la corrección en los motores:
+A continuación tenemos que limitar el valor integral en caso de utilizarlo, ya que de acumularse demasiado error, el sistema oscilará y el robot se terminará saliendo, como se mencionó anteriormente:
+``` C
+limite_integral = 1000; // Es una constante para limitar la acumulación del error
+if(integral > limite_integral)
+  integral = limite_integral;
+else if (integral < -limite_integral)
+  integral = -limite_integral;
+```
+La constante que limita el valor integral ha de establecerse en función del resto de parámetros para evitar una saturación demasiado baja o alta como para que no haga efecto la corrección de la parte integral.
+
+La corrección en los motores se calcula de la siguiente manera:
 ``` C
 error = proporcional * Kp + integral * Ki + derivativo * Kd; // Cálculo de la corrección
 velocidad_izq = velocidad + error;
 velocidad_der = velocidad - error;
 ```
-
-Donde velocidad es la variable que utilizamos para definir la velocidad lineal del robot, por ejemplo 128 para ir al 50% de velocidad si tenemos un rango limitado entre 0 y 255. Fijándonos en las fórmulas podemos deducir que el error calculado se emplea para corregir la velocidad angular del robot, aplicando correcciones opuestas a los motores para que ambos ayuden a girar en el sentido correcto.
+donde velocidad es la variable que utilizamos para definir la velocidad lineal del robot, por ejemplo 128 para ir al 50% de velocidad si tenemos un rango limitado entre 0 y 255. Fijándonos en las fórmulas podemos deducir que el error calculado se emplea para corregir la velocidad angular del robot, aplicando correcciones opuestas a los motores para que ambos ayuden a girar en el sentido correcto.
 
 Suponiendo que el valor de los motores viene dado, por ejemplo, entre 255 y -255, se deben limitar las velocidades para no salir del rango permitido:
 ``` C
-if(velocidad_izq > 255)
-  velocidad_izq = 255;
-else if(velocidad_izq < -255)
-  velocidad_izq = -255;
+limite_velocidad = 255; // Límite de velocidad de los motores
 
-if(velocidad_der > 255)
-  velocidad_der = 255;
-else if(velocidad_der < -255)
-  velocidad_der = -255;
+if(velocidad_izq > limite_velocidad)
+  velocidad_izq = limite_velocidad;
+else if(velocidad_izq < -limite_velocidad)
+  velocidad_izq = -limite_velocidad;
+
+if(velocidad_der > limite_velocidad)
+  velocidad_der = limite_velocidad;
+else if(velocidad_der < -limite_velocidad)
+  velocidad_der = -limite_velocidad;
 ```
 
 Y por último se le indica la velocidad a cada motor:
@@ -59,7 +71,12 @@ motor_derecho = velocidad_der;
 ```
 
 ### Calibración del algoritmo:
-Esta es una parte crítica para hacer que un PID funcione bien. Existen diversas formas experimentales para calibrarlo, pero una muy sencilla y suficientemente efectiva y rápida de realizar es la siguiente:
+Antes de proceder a calibrar el PID, cabe señalar que tan importante es ajustar las K's del algoritmo, como definir el resto de parámetros empleados en las fórmulas para que el comportamiento sea el deseado. Resumiendo, el resto de parámetros a ajustar serían:
+* factor_posicion. En este caso vale 1000.
+* limite_integral. En este caso vale 1000.
+* límite_velocidad. Viene determinado por el rango de valores de PWM aplicada a los motores, que en Arduino suele ser de 0 a 255. Por lo tanto, en este caso vale 255.
+
+Existen diversas formas experimentales para calibrar un PID, pero una muy sencilla y suficientemente efectiva y rápida de realizar es la siguiente:
 1. Poner todas las K's a cero.
 2. Ir aumentando poco a poco Kp.
 3. Cuando el robot empiece a cabecear, bajar un poco el valor de Kp y dejarlo fijo.
