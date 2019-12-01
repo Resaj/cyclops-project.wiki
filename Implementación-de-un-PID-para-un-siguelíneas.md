@@ -1,6 +1,6 @@
 En esta entrada se aportan las nociones básicas para llegar a conseguir un algoritmo PID y calibrarlo.
 
-### Una breve descripción:
+### Una breve descripción
 En primer lugar, PID viene de las siglas Proporcional, Integral y Derivativo. Este tipo de control se emplea para regular infinidad de sistemas de una manera sencilla y rápida.
 
 ### ¿Qué regula cada componente del PID?
@@ -8,7 +8,7 @@ En primer lugar, PID viene de las siglas Proporcional, Integral y Derivativo. Es
 * La parte integral realiza el sumatorio de todos los errores actual y pasados. Es muy útil cuando una perturbación impide que lleguemos a la posición objetivo. Podría darse el caso de que nuestro robot esté tomando una curva y la corrección de la parte proporcional no sea suficiente para centrarnos, de ahí que se emplee la parte integral. Sin embargo no suele ser muy útil para este tipo de robots, porque calibrar mal la parte integral y no limitarla haría que nuestro robot oscilase a la salida de las curvas pronunciadas y perdiese la línea. Por eso muchas veces se anula la parte integral en estos casos.
 * La parte derivativa determina la diferencia entre el error actual y el anterior, es decir, la velocidad que lleva el error. Realiza una corrección para minimizar la inercia del sistema, de tal manera que cuando vamos a llegar a la posición objetivo, la parte derivativa aplica una corrección opuesta para disminuir la velocidad del error y frenar a tiempo para no pasar la posición objetivo.
 
-### Ejemplo de implementación de un PID en un seguidor de línea:
+### Ejemplo de implementación de un PID en un seguidor de línea
 Orientando el ejemplo a un robot seguidor de línea (dos motores a dos ruedas con tracción diferencial, y un array de varios sensores adelantado), podemos aplicar el PID a la posición de los sensores respecto de la línea, suponiendo que tenemos una velocidad lineal constante. El objetivo es entonces conseguir que la velocidad angular del robot varíe para seguir la línea.
 
 Antes de poder aplicar el PID hay que obtener la posición del robot sobre la línea, ya que tenemos la información de cada sensor por separado. Para ello basta con hacer una media ponderada de los valores analógicos de los sensores:
@@ -70,7 +70,7 @@ motor_izquierdo = velocidad_izq;
 motor_derecho = velocidad_der;
 ```
 
-### Calibración del algoritmo:
+### Calibración del algoritmo
 Antes de proceder a calibrar el PID, cabe señalar que tan importante es ajustar las K's del algoritmo, como definir el resto de parámetros empleados en las fórmulas para que el comportamiento sea el deseado. Resumiendo, el resto de parámetros a ajustar serían:
 * factor_posicion. En este caso vale 1000.
 * limite_integral. En este caso vale 1000.
