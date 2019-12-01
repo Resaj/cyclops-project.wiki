@@ -84,3 +84,12 @@ Existen diversas formas experimentales para calibrar un PID, pero una muy sencil
 5. Realizar los pasos 2 y 3 para calibrar Kd.
 
 Los valores obtenidos de las K's sólo son válidos para la velocidad a la que se está calibrando el robot, por lo que es recomendable ajustar los valores de las K's para cada valor de velocidad que se vaya a utilizar en el robot.
+
+---
+### Comportamiento de un PID
+A continuación se muestran cómo responde un algoritmo PID programado con diferentes constantes para ver la diferencia de comportamiento.
+* [PID sobreamortiguado](https://www.youtube.com/watch?v=329LRdfCOr4&feature=youtu.be): el algoritmo tarda en responder porque las constantes amortiguan en exceso. En este caso se debe a que las constantes son bajas y no hacen una corrección suficientemente rápida.
+
+* [PID amortiguado](https://www.youtube.com/watch?v=z2oo7uyRR7E&feature=youtu.be): el algoritmo tiene una respuesta demasiado abrupta y esto lleva a que se pase de largo al llegar al centro de la línea. En este caso se debe a que las constantes son altas.
+
+* [PID con amortiguamiento crítico](https://www.youtube.com/watch?v=hzMkAYJiVFE&feature=youtu.be): El sistema responde adecuadamente: suficientemente rápido para seguir bien la línea, pero suficientemente lento como para no pasarse del centro. 
