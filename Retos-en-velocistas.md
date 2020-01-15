@@ -22,6 +22,12 @@ Este punto se puede desarrollar con diversos algoritmos, pero a lo largo de los 
 
 En [esta otra página de la wiki](https://github.com/Resaj/cyclops-project/wiki/Implementaci%C3%B3n-de-un-PID-para-un-siguel%C3%ADneas) se puede encontrar el desarrollo de un PID completo. También hay uno programado en el [firmware de Cyclops](https://github.com/Resaj/cyclops-project/tree/master/fw/PID_seguimiento_linea).
 
+Para seguir la línea basta con implementar lo que se acaba de mencionar, de tal manera que el robot invertirá el sentido de giro de la rueda interior para seguir la línea, lo que equivale a hacer una corrección de giro angular sobre el centro del robot (gira sobre el eje de motores). Este es el método más sencillo, fiable y aconsejable para empezar.
+
+Pero puede darse el caso de querer sustituir ese control de inversión de polaridad por una frenada de la rueda interior (gira sobre una rueda), ya que, por ejemplo, en la competición de velocistas los robots no suelen retroceder ni hacer giros bruscos. En este caso habría que adaptar el algoritmo PID para que en vez de hacer un control de la velocidad invertida, realizase un cortocircuito en el motor correspondiente en la misma proporción. La aplicación de un cortocircuito en un motor en movimiento provoca su frenada, ya que la fuerza electromotriz que se genera se opone al movimiento que lleva.
+
+Esta última variante es un poco más compleja de implementar y, por lo general, hace que sufran más los motores.
+
 ## Cómo reconocer del circuito
 
 ### Sistemas de medición de distancias y velocidades
