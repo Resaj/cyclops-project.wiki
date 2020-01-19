@@ -13,6 +13,7 @@ Antes de comenzar a plantear las ideas, cabe señalar que se tomará como refere
 2. Cómo reconocer del circuito
   * Sistemas de medición de distancias y velocidades
   * Configuración de encoders
+  * Lectura y almacenamiento del circuito
 3. Cuándo acelerar y frenar
 4. Perfiles de aceleración y deceleración/frenado
 5. Cómo medir tiempos para su optimización
@@ -29,10 +30,13 @@ Pero puede darse el caso de querer sustituir ese control de inversión de polari
 Esta última variante es un poco más compleja de implementar y, por lo general, hace que sufran más los motores.
 
 ## Cómo reconocer del circuito
+Para poder leer el circuito hace falta recoger la información de las distancias y velocidades con algún sensor incorporado en el robot. Cyclops dispone de encoders en cuadratura, lo cuál permite hacer un reconocimiento básico. Adicionalmente, mencionaré otros sensores que pueden ayudar a esta tarea.
 
 ### Sistemas de medición de distancias y velocidades
 
 ### Configuración de encoders
+
+### Lectura y almacenamiento del circuito
 
 ## Cuándo acelerar y frenar
 
