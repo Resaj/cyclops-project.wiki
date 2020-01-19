@@ -33,6 +33,49 @@ Esta última variante es un poco más compleja de implementar y, por lo general,
 Para poder leer el circuito hace falta recoger la información de las distancias y velocidades con algún sensor incorporado en el robot. Cyclops dispone de encoders en cuadratura, lo cuál permite hacer un reconocimiento básico. Adicionalmente, mencionaré otros sensores que pueden ayudar a esta tarea.
 
 ### Sistemas de medición de distancias y velocidades
+En una primera división podemos distinguir dos tipos de sensores que nos ayudarán con el reconocimiento del circuito: encoders e IMUs (Inertial Measurement Unit). A grandes rasgos, se puede decir que los encoders miden la distancia recorrida, obteniendo a partir de ella las velocidades y aceleraciones que experimenta el robot; mientras que las IMUs miden las velocidades, aceleraciones y dirección, que en teoría permiten calcular después la distancia recorrida. En la práctica se descubrirá que no es del todo cierto, ya que ciertos sensores no son del todo fiables, por lo que lo mejor será prescindir de algunos de ellos o utilizarlos para complementar al resto, mejorando así la fiabilidad de las medidas.
+
+Las IMUs pueden ser de muchos tipos. Atendiendo al número de ejes de medida, pueden llegar a tener de 1 (medida en una dirección determinada) a 3 (sistema cartesiano, mide en todos los ejes del espacio). Son dispositivos MEMS (MicroElectroMechanical Systems) y pueden tener una interfaz analógica o un bus de comunicación (I2C, SPI...) que tiene que ser suficientemente rápido para reportar los valores al microcontrolador y no perder información. Pueden estar compuestas por uno o varios de los siguientes sensores:
+ - Giróscopo: determina la velocidad de giro angular, lo que permite calcular el radio de una curva si sabemos la velocidad lineal (calculada con encoders).
+(Fórmula de integración para determinar el radio de giro)
+ - Acelerómetro: determina la aceleración lineal. No es muy útil para tener una lectura de la aceleración del robot en el plano horizontal porque la medida no es realmente fiable. Pero sí que es útil para detectar la dirección de la gravedad y saber si el robot está inclinado, cosa que no suele ser necesaria, a no ser que en el circuito haya curvas peraltadas, puentes, baches o cualquier tipo de desnivel.
+ - Brújula: determina la dirección del norte, lo que permite ubicarse direccionalmente en todo momento, pero no es un sensor demasiado rápido. Sirve de apoyo para el giróscopo, para encontrarse en el circuito, ver que la dirección de la recta en curso es la esperada y para eliminar el posible error de offset en el cálculo de la dirección del robot a partir de la integral de la señal del giróscopo.
+
+Un encoder es un disco "con pulsos" acoplado a un motor, y acompañado de un sensor que toma los pulsos transcurridos para medir distancias. A partir de ese dato se puede obtener la velocidad y aceleración a la que va el motor. Será necesario implementar uno en cada motor para calcular radios de curvatura y velocidades y aceleraciones del robot. Por lo general, los tipos de encoders que se utilizan suelen ser:
+ - Ópticos: disco con perforaciones y un sensor infrarrojo para detectar los pulsos.
+ - Magnético: disco con imanes (los adyacentes presentan la polaridad opuesta) y un sensor de efecto hall para detectar los cambios de polaridad.
+
+Tomando los pulsos medidos con los encoders se puede calcular la distancia recorrida por un motor:
+
+(Fórmula de distancia recorrida por un motor)
+
+la velocidad del motor:
+
+(Fórmula de velocidad de un motor)
+
+y la aceleración del motor:
+
+(Fórmula de aceleración de un motor)
+
+Y combinando los cálculos anteriores, se puede obtener la distancia recorrida por el robot:
+
+(Fórmula de distancia recorrida por el robot)
+
+la velocidad lineal del robot:
+
+(Fórmula de velocidad lineal del robot)
+
+la velocidad angular del robot:
+
+(Fórmula de velocidad angular del robot)
+
+la aceleración lineal del robot:
+
+(Fórmula de aceleración lineal del robot)
+
+y la aceleración angular del robot:
+
+(Fórmula de aceleración angular del robot)
 
 ### Configuración de encoders
 
