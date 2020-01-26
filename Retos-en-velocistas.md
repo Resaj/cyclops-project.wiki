@@ -53,7 +53,7 @@ Un encoder es un disco "con pulsos" acoplado a un motor, y acompañado de un sen
 
 Tomando los pulsos medidos con los encoders se puede calcular la distancia recorrida por un motor:
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;distanciaRecorrida_{motor}(mm)=\frac{pulsosTranscurridos*2*\pi*radioRueda}{pulsosPorVueltaDeEncoder*reductora}" title="\Large distancia motor" />
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;distanciaRecorrida_{motor}(mm)=\frac{pulsosTranscurridos*2*\pi*radioRueda(mm)}{pulsosPorVueltaDeEncoder*reductora}" title="\Large distancia motor" />
 </p>
 
 donde:
@@ -61,9 +61,16 @@ donde:
 <img src="https://latex.codecogs.com/svg.latex?\Large&space;reductora=\frac{VueltasDeMotor}{VueltaDeRueda}" title="\Large reductora" />
 </p>
 
-la velocidad del motor:
+la velocidad del motor a partir de la distancia recorrida:
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidad_{motor}(mm/s)=\frac{distanciaRecorrida_{motor}}{tiempoTranscurrido(s)}" title="\Large velocidad motor a partir de distancia" />
+</p>
 
-(Fórmula de velocidad de un motor)
+la velocidad del motor a partir del tiempo transcurrido entre pulsos de encoder:
+
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidad_{motor}(mm/s)=\frac{2*pi*radioRueda(mm)}{(tiempoEnInstante2(s)-tiempoEnInstante1(s))*pulsosPorVueltaDeEncoder*reductora}" title="\Large velocidad motor a partir de tiempo entre pulsos" />
+</p>
 
 y la aceleración del motor:
 
