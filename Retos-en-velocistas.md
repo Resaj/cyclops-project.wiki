@@ -90,17 +90,21 @@ la velocidad lineal del robot:
 <img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidadLineal_{robot}(mm)=\frac{velocidad_{motorIzquierdo}(mm)+velocidad_{motorDerecho}(mm)}{2}" title="\Large velocidad lineal robot" />
 </p>
 
-la velocidad angular del robot:
-
-(Fórmula de velocidad angular del robot)
-
-y el radio de una curva:
+el radio de una curva (es negativo si la curva es a derechas):
 
 <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?\Large&space;radio_{curva}(mm)=\frac{(distanciaRecorrida_{motorDerecho}+distanciaRecorrida_{motorIzquierdo})^2}{2*(distanciaRecorrida_{motorDerecho}-distanciaRecorrida_{motorIzquierdo})}" title="\Large radio curva" />
 </p>
 
-Hay que tener en cuentas que si el radio sale negativo, la curva es a derechas.
+el ángulo recorrido en un tramo (es negativo si la curva es a derechas):
+
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;angulo_{tramo}(rad)=\frac{distanciaRecorrida_{motorIzquierdo}}{radio_{curva}-\frac{distanciaRecorrida_{robot}}{2}}" title="\Large angulo tramo" />
+</p>
+
+la velocidad angular del robot:
+
+(Formula velocidad angular robot)
 
 Se pueden calcular más parámetros, pero los más utilizados son los que se acaban de mencionar. Por otra parte, muchas veces se suele utilizar directamente el número de pulsos en lugar de transformarlo a milímetros, ya que minimiza el procesado de datos en el microcontrolador, simplifica las fórmulas y es un número entero más manejable, pero he preferido mostrar las fórmulas en una unidad de distancia recorrida porque los datos terminan siendo más realistas y a simple vista es más fácil ver si el robot ha recorrido y calculado bien la distancia de cada recta o curva.
 
