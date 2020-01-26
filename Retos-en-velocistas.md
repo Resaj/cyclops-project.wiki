@@ -86,7 +86,9 @@ Y combinando los cálculos anteriores, se puede obtener la distancia recorrida p
 
 la velocidad lineal del robot:
 
-(Fórmula de velocidad lineal del robot)
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidadLineal_{robot}(mm)=\frac{velocidad_{motorIzquierdo}(mm)+velocidad_{motorDerecho}(mm)}{2}" title="\Large velocidad robot" />
+</p>
 
 la velocidad angular del robot:
 
