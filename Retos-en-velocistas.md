@@ -74,7 +74,9 @@ la velocidad del motor a partir del tiempo transcurrido entre pulsos de encoder:
 
 y la aceleración del motor:
 
-(Fórmula de aceleración de un motor)
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;aceleracion_{motor}(mm/s^2)=\frac{velocidadEnInstante2(mm/s)-velocidadEnInstante1(mm/s)}{tiempoEnInstante2(s)-tiempoEnInstante1(s)}" title="\Large aceleracion motor" />
+</p>
 
 Y combinando los cálculos anteriores, se puede obtener la distancia recorrida por el robot:
 
