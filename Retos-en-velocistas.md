@@ -8,6 +8,10 @@ Antes de comenzar a plantear las ideas, cabe señalar que se tomará como refere
 * 2 motores independientes conectados cada uno a una rueda y funcionando con tracción diferencial
 * Comunicación inalámbrica para facilitar la depuración y control del robot
 
+<p align="center">
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Velocista.jpg" width="700">
+</p>
+
 ## Índice
 1. Cómo seguir de línea
 2. Cómo reconocer del circuito
