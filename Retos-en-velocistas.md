@@ -67,44 +67,39 @@ la velocidad del motor a partir de la distancia recorrida:
 </p>
 
 la velocidad del motor a partir del tiempo transcurrido entre pulsos de encoder:
-
 <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidad_{motor}(mm/s)=\frac{2*pi*radioRueda(mm)}{(tiempoEnInstante2(s)-tiempoEnInstante1(s))*pulsosPorVueltaDeEncoder*reductora}" title="\Large velocidad motor a partir de tiempo entre pulsos" />
 </p>
 
 y la aceleración del motor:
-
 <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?\Large&space;aceleracion_{motor}(mm/s^2)=\frac{velocidadEnInstante2(mm/s)-velocidadEnInstante1(mm/s)}{tiempoEnInstante2(s)-tiempoEnInstante1(s)}" title="\Large aceleracion motor" />
 </p>
 
 Y combinando los cálculos anteriores, se puede obtener la distancia recorrida por el robot:
-
 <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?\Large&space;distanciaRecorrida_{robot}(mm)=\frac{distancia_{motorIzquierdo}(mm)+distancia_{motorDerecho}(mm)}{2}" title="\Large distancia robot" />
 </p>
 
 la velocidad lineal del robot:
-
 <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidadLineal_{robot}(mm)=\frac{velocidad_{motorIzquierdo}(mm)+velocidad_{motorDerecho}(mm)}{2}" title="\Large velocidad lineal robot" />
 </p>
 
 el radio de una curva (es negativo si la curva es a derechas):
-
 <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?\Large&space;radio_{curva}(mm)=\frac{(distanciaRecorrida_{motorDerecho}+distanciaRecorrida_{motorIzquierdo})^2}{2*(distanciaRecorrida_{motorDerecho}-distanciaRecorrida_{motorIzquierdo})}" title="\Large radio curva" />
 </p>
 
-el ángulo recorrido en un tramo (es negativo si la curva es a derechas):
-
+el ángulo recorrido en una curva (es negativo si la curva es a derechas):
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;angulo_{tramo}(rad)=\frac{distanciaRecorrida_{motorIzquierdo}}{radio_{curva}-\frac{distanciaRecorrida_{robot}}{2}}" title="\Large angulo tramo" />
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;angulo_{curva}(rad)=\frac{distanciaRecorrida_{motorIzquierdo}}{radio_{curva}-\frac{distanciaRecorrida_{robot}}{2}}" title="\Large angulo curva" />
 </p>
 
 la velocidad angular del robot:
-
-(Formula velocidad angular robot)
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidadAngular_{robot}(rad/s)=\frac{angulo_{curva}(rad)}{tiempoTranscurrido(s)}" title="\Large velocidad angular robot" />
+</p>
 
 Se pueden calcular más parámetros, pero los más utilizados son los que se acaban de mencionar. Por otra parte, muchas veces se suele utilizar directamente el número de pulsos en lugar de transformarlo a milímetros, ya que minimiza el procesado de datos en el microcontrolador, simplifica las fórmulas y es un número entero más manejable, pero he preferido mostrar las fórmulas en una unidad de distancia recorrida porque los datos terminan siendo más realistas y a simple vista es más fácil ver si el robot ha recorrido y calculado bien la distancia de cada recta o curva.
 
