@@ -52,8 +52,14 @@ Un encoder es un disco "con pulsos" acoplado a un motor, y acompañado de un sen
  - Magnético: disco con imanes (los adyacentes presentan la polaridad opuesta) y un sensor de efecto hall para detectar los cambios de polaridad.
 
 Tomando los pulsos medidos con los encoders se puede calcular la distancia recorrida por un motor:
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;distanciaRecorrida_{motor}(mm)=\frac{pulsosTranscurridos*2*\pi*radioRueda}{pulsosPorVueltaDeEncoder*reductora}" title="\Large distancia motor" />
+</p>
 
-(Fórmula de distancia recorrida por un motor)
+donde:
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;reductora=\frac{VueltasDeMotor}{VueltaDeRueda}" title="\Large reductora" />
+</p>
 
 la velocidad del motor:
 
@@ -74,14 +80,6 @@ la velocidad lineal del robot:
 la velocidad angular del robot:
 
 (Fórmula de velocidad angular del robot)
-
-la aceleración lineal del robot:
-
-(Fórmula de aceleración lineal del robot)
-
-y la aceleración angular del robot:
-
-(Fórmula de aceleración angular del robot)
 
 ### Configuración de encoders
 
