@@ -63,7 +63,7 @@ donde:
 
 la velocidad del motor a partir de la distancia recorrida:
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidad_{motor}(mm/s)=\frac{distanciaRecorrida_{motor}}{tiempoTranscurrido(s)}" title="\Large velocidad motor a partir de distancia" />
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidad_{motor}(mm/s)=\frac{distanciaRecorrida_{motor}(mm)}{tiempoTranscurrido(s)}" title="\Large velocidad motor a partir de distancia" />
 </p>
 
 la velocidad del motor a partir del tiempo transcurrido entre pulsos de encoder:
@@ -88,12 +88,12 @@ la velocidad lineal del robot:
 
 el radio de una curva (es negativo si la curva es a derechas):
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;radio_{curva}(mm)=\frac{(distanciaRecorrida_{motorDerecho}+distanciaRecorrida_{motorIzquierdo})^2}{2*(distanciaRecorrida_{motorDerecho}-distanciaRecorrida_{motorIzquierdo})}" title="\Large radio curva" />
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;radio_{curva}(mm)=\frac{(distanciaRecorrida_{motorDerecho}(mm)+distanciaRecorrida_{motorIzquierdo}(mm))^2}{2*(distanciaRecorrida_{motorDerecho}(mm)-distanciaRecorrida_{motorIzquierdo}(mm))}" title="\Large radio curva" />
 </p>
 
 el ángulo recorrido en una curva (es negativo si la curva es a derechas):
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;angulo_{curva}(rad)=\frac{distanciaRecorrida_{motorIzquierdo}}{radio_{curva}-\frac{distanciaRecorrida_{robot}}{2}}" title="\Large angulo curva" />
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;angulo_{curva}(rad)=\frac{distanciaRecorrida_{motorIzquierdo}(mm)}{radio_{curva}(mm)-\frac{distanciaRecorrida_{robot}(mm)}{2}}" title="\Large angulo curva" />
 </p>
 
 la velocidad angular del robot:
