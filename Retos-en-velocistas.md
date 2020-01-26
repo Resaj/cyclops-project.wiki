@@ -45,9 +45,13 @@ Las IMUs pueden ser de muchos tipos. Atendiendo al número de ejes de medida, pu
  - Acelerómetro: determina la aceleración lineal. No es muy útil para tener una lectura de la aceleración del robot en el plano horizontal porque la medida no es realmente fiable. Pero sí que es útil para detectar la dirección de la gravedad y saber si el robot está inclinado, cosa que no suele ser necesaria, a no ser que en el circuito haya curvas peraltadas, puentes, baches o cualquier tipo de desnivel.
  - Brújula: determina la dirección del norte, lo que permite ubicarse direccionalmente en todo momento, pero no es un sensor demasiado rápido. Sirve de apoyo para el giróscopo, para encontrarse en el circuito, ver que la dirección de la recta en curso es la esperada y para eliminar el posible error de offset en el cálculo de la dirección del robot a partir de la integral de la señal del giróscopo.
 
+En otros tutoriales, como [éste de Prometec](https://www.prometec.net/imu-mpu6050/), podrás encontrar información más detallada y completa sobre las IMUs.
+
 Un encoder es un disco "con pulsos" acoplado a un motor, y acompañado de un sensor que toma los pulsos transcurridos para medir distancias. A partir de ese dato se puede obtener la velocidad y aceleración a la que va el motor. Será necesario implementar uno en cada motor para calcular radios de curvatura y velocidades y aceleraciones del robot. Por lo general, los tipos de encoders que se utilizan suelen ser:
  - Ópticos: disco con perforaciones y un sensor infrarrojo para detectar los pulsos.
  - Magnético: disco con imanes (los adyacentes presentan la polaridad opuesta) y un sensor de efecto hall para detectar los cambios de polaridad.
+
+Para una información más visual y detallada se puede acceder a otros tutoriales como [éste de Zaragoza MakerSpace](https://zaragozamakerspace.com/index.php/lessons/curso-arduino-y-robotica-sensor-optico-encoder-wheel/).
 
 Tomando los pulsos medidos con los encoders se puede calcular la distancia recorrida por un motor:
 
