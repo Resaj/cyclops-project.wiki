@@ -112,10 +112,53 @@ Atendiendo al número de sensores y su disposición para leer los pulsos del dis
 Para una información más visual y detallada sobre los encoders se puede acceder a otros tutoriales como [éste de Zaragoza MakerSpace](https://zaragozamakerspace.com/index.php/lessons/curso-arduino-y-robotica-sensor-optico-encoder-wheel/).
 
 ### Lectura y almacenamiento del circuito
+Imaginemos que tenemos un circuito como el de la siguiente imagen:
+
+<p align="center">
+<img src="https://github.com/Resaj/basic-circuit-maker/blob/master/images/circuito.bmp" width="700">
+</p>
+
+Cuando se conoce de antemano con todas sus medidas se puede programar una secuencia en el robot para que acelere en determinadas zonas en función del radio y del sentido de giro de las curvas que va trazando, pero la idea es que el propio robot sea capaz de leer el circuito de cero y acelere o frene cuando él mismo considere con la inteligencia que se le haya proporcionado. A simple vista o con un metro puede parecer fácil reconocer las rectas y curvas que presenta el circuito:
+- Recta de 2740 mm
+- Curva a izquierda de 210º y 640 mm de radio para la curva interior y 660 mm para la exterior
+- Recta de 877,5 mm
+- Curva a derecha de 60º y 560 mm de radio para la curva interior y 580 mm para la exterior
+- Recta de 877,5 mm
+- Curva a izquierda de 210º y 640 mm de radio para la curva interior y 660 mm para la exterior
+
+Pero a la hora de correr sobre él, hay muchos factores que pueden hacer que el robot no consiga hacer una lectura suficientemente buena como para localizarse: falta de adherencia, derrapes, mala lectura de los encoders por suciedad (en el caso de los ópticos) o porque estén defectuosos, ruido de los motores acoplado en los sensores mientras el robot corre, cambio en el sentido de giro por normativa de la competición, coincidencia de algunas secuencias de tramos en el recorrido, seguimiento de una u otra línea...
+
+Lo primero de todo es asegurarse de que los problema de hardware del robot no nos van a impedir llegar al objetivo que plantea este reto. Una vez comprobemos que los sensores funcionan correctamente y que el robot corre sobre la pista, es hora de programar el reconocimiento, que se hará a una velocidad suficientemente lenta como para que el robot no derrape. Y según vaya corriendo el robot sobre la pista podemos ir recibiendo por comunicación inalámbrica los datos para ver que el robot va leyendo correctamente.
+
+
+En una primera aproximación, podemos programar que el robot reconozca tramos por la diferencia de cuentas de sus encoders (cuenta_derecha - cuenta_izquierda), de tal manera que cada vez que uno de los encoders llegue a X número de pulsos, vemos la diferencia que hay entre ellos y si es significativa determinaremos que estamos en curva (positiva a izquierdas, negativa a derechas), calculamos la distancia lineal recorrida, el radio de la curva, etc. Todos los datos se pueden ir recogiendo en un array e ir actualizando el tramo que se esté guardando si los datos de las siguientes cuentas aportan los mismos valores. Si, por ejemplo, se pasa de detectar una curva a una recta, iniciamos un nuevo tramo en la tabla sumando esas cuentas a la nueva recta.
+
+Así podremos tener una tabla de varios elementos compuestos por distancia y radio, donde podemos decir que radio=0 se consideraría recta, porque aunque la recta sea una circunferencia de radio infinito, no nos es posible indicarlo en la programación. Idealmente, para los valores de la línea interior del circuito mostrado tendríamos una tabla similar a esta (teniendo en cuenta una separación de líneas de 200 mm):
+
+|       | Distancia (mm) | Radio (mm) |
+|:-----:|:--------------:|:----------:|
+| Recta | 2740           | 0          |
+| Curva | 2345,7         | 640        |
+| Recta | 877,5          | 0          |
+| Curva | 607,4          | 580        |
+| Recta | 877,5          | 0          |
+| Curva | 2345,7         | 640        |
+
+Quizá una parte más complicada sea reconocer el momento en el que el circuito se cierra para parar de almacenar datos. Por un lado, es aconsejable que el primer tramo se desprecie, ya que si el robot comienza en mitad de un tramo, su distancia quedará incompleta. Según se vayan almacenando los tramos hay que comparar si existe algún tramo anterior con las mismas características (nunca saldrán iguales, pero hay que ver que no difieran, por ejemplo, más de un 10% sus valores). Si tras varias comparaciones ha "dado la casualidad" de que todos o casi todos ellos coinciden con un tramo que está colocado N veces anterior en la tabla, tendremos N tramos en el circuito, por lo que mantendremos una tabla de N filas y despreciaremos el resto.
+
+Si el robot incorporase una IMU sería más sencillo cerrar el circuito, ya que añadiríamos una columna más a la lista para indicar la dirección de cada recta tomada por la brújula. Así sería más fácil comparar las secuencias de tramos.
+
+La tabla generada servirá para calcular los puntos en los que el robot tiene que acelerar y frenar, pero también servirá para que el robot se localice si se pierde, ya sea porque empiece a correr desde un punto indefinido del circuito, vaya en sentido contrario, corra por la otra línea, se pierda por un derrape... Si el sentido de giro no es el del reconocimiento, habrá que recorrer la tabla del revés; y si la línea a seguir es la otra, habrá que tenerlo en cuenta en el cálculo de los radios de las curvas. La comprobación de esta tabla nos proporcionará toda esa información.
+
+Existen muchos otros métodos para el reconocimiento del circuito, como algoritmos genéticos, filtros de partículas, visión artificial, pero son mucho más complejos y requieren mayor capacidad de cálculo.
 
 ## Cuándo acelerar y frenar
 
+(control de velocidad de motores con PID, ventanas de aceleración, márgenes)
+
 ## Perfiles de aceleración y deceleración/frenado
+
+(perfiles de aceleración, cálculo de la aceleración y frenada máximos)
 
 ## Cómo medir tiempos para su optimización
 Para poder medir los tiempos por vuelta y optimizarlos, se puede recurrir a diversos métodos, pero principalmente se puede distinguir entre dos:
@@ -126,6 +169,8 @@ En el primero de los casos el robot tiene que ser lo suficientemente inteligente
 
 En el segundo de los casos se emplearía un dispositivo externo con el que tomar los tiempos para enviarlos al robot o al PC para procesarlos y visualizarlos. Un ejemplo puede ser el proyecto [time2time](https://github.com/Resaj/time2time), capaz de tomar tiempos por vuelta y por sector (con varios módulos enlazados) y enviarlos por Wifi o bluetooth al PC.
 
+<p align="center">
 <img src="https://github.com/Resaj/time2time/blob/master/images/t2t_2.jpg" width="700">
+</p>
 
 En cualquiera de los casos es aconsejable que para la optimización se cuente con un sistema de visualización en el PC para observar la evolución de los tiempos en función de las modificaciones que se van realizando en los parámetros del robot sobre la marcha. Este programa puede ser tan simple como una gráfica en una hoja de cálculo de LibreOffice en la que importemos los datos recibidos por bluetooth o Wifi en un terminal de Putty o similar.
