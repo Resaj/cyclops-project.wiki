@@ -51,8 +51,6 @@ Un encoder es un disco "con pulsos" acoplado a un motor, y acompañado de un sen
  - Ópticos: disco con perforaciones y un sensor infrarrojo para detectar los pulsos.
  - Magnético: disco con imanes (los adyacentes presentan la polaridad opuesta) y un sensor de efecto hall para detectar los cambios de polaridad.
 
-Para una información más visual y detallada se puede acceder a otros tutoriales como [éste de Zaragoza MakerSpace](https://zaragozamakerspace.com/index.php/lessons/curso-arduino-y-robotica-sensor-optico-encoder-wheel/).
-
 Tomando los pulsos medidos con los encoders se puede calcular la distancia recorrida por un motor:
 
 (Fórmula de distancia recorrida por un motor)
@@ -86,6 +84,12 @@ y la aceleración angular del robot:
 (Fórmula de aceleración angular del robot)
 
 ### Configuración de encoders
+
+Atendiendo al número de sensores y su disposición para leer los pulsos del disco, podemos distinguir dos tipos de encoder:
+ - Simple: incorpora un sensor. Lee los pulsos del disco pero no es capaz de reconocer el sentido de giro del motor. Es válido para la implementación de un PID con frenada en la rueda, pero no con inversión del sentido de giro.
+ - En cuadratura: incorpora dos sensores desplazados, de tal manera que una de las señales cambia de valor mientras la otra presenta un valor estable, que en función del sentido de giro será 0 o 1. Válido para cualquier algoritmo PID implementado.
+
+Para una información más visual y detallada sobre los encoders se puede acceder a otros tutoriales como [éste de Zaragoza MakerSpace](https://zaragozamakerspace.com/index.php/lessons/curso-arduino-y-robotica-sensor-optico-encoder-wheel/).
 
 ### Lectura y almacenamiento del circuito
 
