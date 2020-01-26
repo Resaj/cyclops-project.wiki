@@ -80,7 +80,9 @@ y la aceleración del motor:
 
 Y combinando los cálculos anteriores, se puede obtener la distancia recorrida por el robot:
 
-(Fórmula de distancia recorrida por el robot)
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\Large&space;distanciaRecorrida_{robot}(mm)=\frac{distancia_{motorIzquierdo}(mm)+distancia_{motorDerecho}(mm)}{2}" title="\Large distancia robot" />
+</p>
 
 la velocidad lineal del robot:
 
