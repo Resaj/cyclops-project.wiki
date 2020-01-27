@@ -152,6 +152,13 @@ La tabla generada servirá para calcular los puntos en los que el robot tiene qu
 Existen muchos otros métodos para el reconocimiento del circuito, como algoritmos genéticos, filtros de partículas, visión artificial, pero son mucho más complejos y requieren mayor capacidad de cálculo.
 
 ## Cuándo acelerar y frenar
+Resulta lógico pensar que se debe acelerar al principio de una recta y decelerar o frenar antes de llegar a cada curva. Pero, ¿en qué momento ha de hacerse? ¿Se acelera justo al detectar la recta o un poco antes? ¿Y qué velocidad hay que llevar en cada curva?
+
+Las respuestas pueden parecer sencillas, pero la resolución del problema no lo es tanto. Por un lado, tenemos un algoritmo PID para el seguimiento de línea, el cual realiza un control de la velocidad angular del robot. Ahora tenemos que conseguir un control de la velocidad lineal con otro PID.
+
+El PID para el control de la velocidad lineal se puede aplicar de dos maneras:
+ - Un PID para controlar la velocidad de cada motor
+ - O un PID para controlar la velocidad lineal del robot
 
 (control de velocidad de motores con PID, ventanas de aceleración, márgenes)
 
