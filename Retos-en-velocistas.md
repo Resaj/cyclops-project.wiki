@@ -53,52 +53,52 @@ Un encoder es un disco "con pulsos" acoplado a un motor, y acompañado de un sen
 
 Tomando los pulsos medidos con los encoders se puede calcular la distancia recorrida por un motor:
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;distanciaRecorrida_{motor}(mm)=\frac{pulsosTranscurridos*2*\pi*radioRueda(mm)}{pulsosPorVueltaDeEncoder*reductora}" title="\Large distancia motor" />
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/formules/distancia_recorrida_motor.png" height="40">
 </p>
 
 donde:
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;reductora=\frac{VueltasDeMotor}{VueltaDeRueda}" title="\Large reductora" />
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/formules/reductora.png" height="37">
 </p>
 
 la velocidad del motor a partir de la distancia recorrida:
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidad_{motor}(mm/s)=\frac{distanciaRecorrida_{motor}(mm)}{tiempoTranscurrido(s)}" title="\Large velocidad motor a partir de distancia" />
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/formules/velocidad_motor_por_distancia.png" height="40">
 </p>
 
 la velocidad del motor a partir del tiempo transcurrido entre pulsos de encoder:
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidad_{motor}(mm/s)=\frac{2*pi*radioRueda(mm)}{(tiempoEnInstante2(s)-tiempoEnInstante1(s))*pulsosPorVueltaDeEncoder*reductora}" title="\Large velocidad motor a partir de tiempo entre pulsos" />
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/formules/velocidad_motor_por_tiempo_entre_pulsos.png" height="40">
 </p>
 
 y la aceleración del motor:
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;aceleracion_{motor}(mm/s^2)=\frac{velocidadEnInstante2(mm/s)-velocidadEnInstante1(mm/s)}{tiempoEnInstante2(s)-tiempoEnInstante1(s)}" title="\Large aceleracion motor" />
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/formules/aceleracion_motor.png" height="40">
 </p>
 
 Y combinando los cálculos anteriores, se puede obtener la distancia recorrida por el robot:
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;distanciaRecorrida_{robot}(mm)=\frac{distancia_{motorIzquierdo}(mm)+distancia_{motorDerecho}(mm)}{2}" title="\Large distancia robot" />
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/formules/distancia_recorrida_robot.png" height="40">
 </p>
 
 la velocidad lineal del robot:
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidadLineal_{robot}(mm)=\frac{velocidad_{motorIzquierdo}(mm)+velocidad_{motorDerecho}(mm)}{2}" title="\Large velocidad lineal robot" />
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/formules/velocidad_lineal_robot.png" height="40">
 </p>
 
 el radio de una curva (es negativo si la curva es a derechas):
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;radio_{curva}(mm)=\frac{(distanciaRecorrida_{motorDerecho}(mm)+distanciaRecorrida_{motorIzquierdo}(mm))^2}{2*(distanciaRecorrida_{motorDerecho}(mm)-distanciaRecorrida_{motorIzquierdo}(mm))}" title="\Large radio curva" />
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/formules/radio_curva.png" height="45">
 </p>
 
 el ángulo recorrido en una curva (es negativo si la curva es a derechas):
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;angulo_{curva}(rad)=\frac{distanciaRecorrida_{motorIzquierdo}(mm)}{radio_{curva}(mm)-\frac{distanciaRecorrida_{robot}(mm)}{2}}" title="\Large angulo curva" />
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/formules/angulo_curva.png" height="50">
 </p>
 
 la velocidad angular del robot:
 <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;velocidadAngular_{robot}(rad/s)=\frac{angulo_{curva}(rad)}{tiempoTranscurrido(s)}" title="\Large velocidad angular robot" />
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/formules/velocidad_angular_robot.png" height="43">
 </p>
 
 Se pueden calcular más parámetros, pero los más utilizados son los que se acaban de mencionar. Por otra parte, muchas veces se suele utilizar directamente el número de pulsos en lugar de transformarlo a milímetros, ya que minimiza el procesado de datos en el microcontrolador, simplifica las fórmulas y es un número entero más manejable, pero he preferido mostrar las fórmulas en una unidad de distancia recorrida porque los datos terminan siendo más realistas y a simple vista es más fácil ver si el robot ha recorrido y calculado bien la distancia de cada recta o curva.
