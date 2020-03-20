@@ -19,7 +19,7 @@ Antes de comenzar a plantear las ideas, cabe señalar que se tomará como refere
   * Configuración de encoders
   * Lectura y almacenamiento del circuito
 3. Cuándo acelerar y frenar
-4. Perfiles de aceleración y deceleración/frenado
+4. Perfiles de aceleración y deceleración/frenada
 5. Cómo medir tiempos para su optimización
 
 ## Cómo seguir la línea
@@ -179,11 +179,27 @@ Supongamos que hemos calculado y añadido unas hipotéticas velocidades máximas
 
 Las velocidades se pueden tomar en distancia/tiempo, pulsos/tiempo... las unidades con las que estemos trabajando desde el principio.
 
-A pesar de que en las rectas se anote la velocidad máxima, es posible que el robot no sea capaz de alcanzarla si la recta es demasiado corta. Esto se debe a que los motores no son capaces de pasar de 0 a 100% de velocidad en un instante y que la adherencia de las ruedas no sea suficiente como para no derrapar con aceleración máxima. Por otro lado, en ocasiones podemos encontrarnos alguna curva con un radio muy grande que hace que el robot sea capaz de correr a su velocidad máxima. Así podemos interpretar que a partir de cierto radio, la curva se toma como si fuese recta.
+A pesar de que en las rectas se anote la velocidad máxima, es posible que el robot no sea capaz de alcanzarla si la recta es demasiado corta. Esto se debe a que los motores no son capaces de pasar de 0 a 100% de velocidad en un instante y que la adherencia de las ruedas no sea suficiente como para no derrapar con aceleración máxima.
 
-## Perfiles de aceleración y deceleración/frenado
+Por otro lado, en ocasiones podemos encontrarnos alguna curva con un radio muy grande que hace que el robot sea capaz de correr a su velocidad máxima. Así podemos interpretar que a partir de cierto radio, la curva se toma como si fuese recta. Aunque realmente el robot no es capaz de correr a la velocidad máxima en una curva, ya que la rueda interior siempre tiene que ir más despacio que la exterior, que se supone que va al máximo de velocidad. Por tanto, la media de velocidad de las dos ruedas da una velocidad lineal ligeramente inferior a la máxima que el robot es capaz de alcanzar en recta.
 
-(perfiles de aceleración, cálculo de la aceleración y frenada máximos)
+## Perfiles de aceleración y deceleración/frenada
+
+En este apartado se tratarán de determinar las zonas de aceleración y frenada para adaptar la velocidad al circuito y alcanzar las velocidades calculadas, recortando el mayor tiempo posible por vuelta. Se va a hacer referencia a deceleración y frenada indistintamente, pero no son lo mismo y no actúan de la misma manera, como se explicó más arriba.
+
+Si el algoritmo que hemos diseñado lo permite, se empieza a acelerar justo antes de detectar la recta, ya que para detectar la recta con los encoders es probable que el robot tenga que estar completamente dentro de la recta y haber transcurrido cierta distancia para determinar que es recta y no curva. En el caso de la frenada, hay que guiarse por el comienzo de la recta y empezar a frenar pasada cierta distancia, en función de lo que se haya reconocido y de las limitaciones de frenada que tengamos según lo que se verá a continuación.
+
+(Motivos por los que ha de limitarse la aceleración y la frenada: caballito o derrape en aceleración; derrape en frenada)
+
+(Gráfica de aceleración y deceleración en una recta)
+
+(Cálculo experimental de la aceleración)
+
+(Gráfica de cálculo de aceleración en recta)
+
+(Consecuencias de que los motores y las ruedas no sean idénticos: aceleración y frenada límites diferentes para cada uno; la aceleración/frenada se ve limitada por el peor de los dos casos, en curva podría haber una ligera diferencia según el sentido de giro)
+
+(Enlazar charla de Javi de Malakabot)
 
 ## Cómo medir tiempos para su optimización
 Para poder medir los tiempos por vuelta y optimizarlos, se puede recurrir a diversos métodos, pero principalmente se puede distinguir entre dos:
