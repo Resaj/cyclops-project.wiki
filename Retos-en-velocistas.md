@@ -132,7 +132,7 @@ Lo primero de todo es asegurarse de que los problema de hardware del robot no no
 
 En una primera aproximación, podemos programar que el robot reconozca tramos por la diferencia de cuentas de sus encoders (cuenta_derecha - cuenta_izquierda), de tal manera que cada vez que uno de los encoders llegue a X número de pulsos, vemos la diferencia que hay entre ellos y si es significativa determinaremos que estamos en curva (positiva a izquierdas, negativa a derechas), calculamos la distancia lineal recorrida, el radio de la curva, etc. Todos los datos se pueden ir recogiendo en un array e ir actualizando el tramo que se esté guardando si los datos de las siguientes cuentas aportan los mismos valores. Si, por ejemplo, se pasa de detectar una curva a una recta, iniciamos un nuevo tramo en la tabla sumando esas cuentas a la nueva recta.
 
-Así podremos tener una tabla de varios elementos compuestos por distancia y radio, donde podemos decir que radio=0 se consideraría recta, porque aunque la recta sea una circunferencia de radio infinito, no nos es posible indicarlo en la programación. Idealmente, para los valores de la línea interior del circuito mostrado tendríamos una tabla similar a esta (teniendo en cuenta una separación de líneas de 200 mm):
+Así podremos tener una tabla de varios elementos compuestos por distancia y radio, donde podemos decir que radio=0 se consideraría recta. Aunque, en realidad, la recta es una circunferencia de radio infinito, cosa que no podemos indicar en la programación. Idealmente, para los valores de la línea interior del circuito mostrado tendríamos una tabla similar a esta (teniendo en cuenta una separación de líneas de 200 mm):
 
 |       | Distancia (mm) | Radio (mm) |
 |:-----:|:--------------:|:----------:|
@@ -160,7 +160,26 @@ El PID para el control de la velocidad lineal se puede aplicar de dos maneras:
  - Un PID para controlar la velocidad de cada motor
  - O un PID para controlar la velocidad lineal del robot
 
-(control de velocidad de motores con PID, ventanas de aceleración, márgenes)
+El caso más simple es el PID para controlar la velocidad lineal del robot, ya que es un solo PID y calcula la velocidad conjunta de ambos motores. De lo contrario habría que tomar la velocidad de cada motor por separado y calcular cada una en función de las velocidades lineal y angular del robot. A diferencia del PID de velocidad angular, que bastaría con que fuese PD y no regulase la parte integral, el PID de velocidad lineal podría prescindir de la parte derivativa, quedando un algoritmo PI.
+
+Una vez programado el PID o PI de velocidad lineal, el objetivo es mantener el robot a una velocidad constante dando vueltas al circuito e ir aumentándola hasta que comience a derrapar en alguna de las curvas. Es entonces cuando descubriremos la velocidad mínima a la que es capaz de circular en ese determinado circuito. Si la curva más cerrada tuviese el radio mínimo permitido por la normativa de la competición, podríamos tomar esa referencia de velocidad como la mínima a la que es capaz de correr el robot para cualquier circuito.
+
+Las velocidades máximas se irán registrando en una tabla como la que se muestra más adelante y se irán incrementando y actualizando, vuelta a vuelta, siempre y cuando no se haya detectado ningún derrape en dicho tramo. Para detectar los derrapes se puede utilizar un giróscopo o fijarse en las correcciones que realiza el PID de velocidad angular para adaptarse a la curva.
+
+Supongamos que hemos calculado y añadido unas hipotéticas velocidades máximas por tramo a la tabla del circuito de ejemplo, siendo 4000 mm/s la velocidad máxima que el robot es capaz de alcanzar:
+
+|       | Distancia (mm) | Radio (mm) | Vmáx (mm/s) |
+|:-----:|:--------------:|:----------:|:-----------:|
+| Recta | 2740           | 0          | 4000        |
+| Curva | 2345,7         | 640        | 3000        |
+| Recta | 877,5          | 0          | 4000        |
+| Curva | 607,4          | 580        | 2500        |
+| Recta | 877,5          | 0          | 4000        |
+| Curva | 2345,7         | 640        | 3000        |
+
+Las velocidades se pueden tomar en distancia/tiempo, pulsos/tiempo... las unidades con las que estemos trabajando desde el principio.
+
+A pesar de que en las rectas se anote la velocidad máxima, es posible que el robot no sea capaz de alcanzarla si la recta es demasiado corta. Esto se debe a que los motores no son capaces de pasar de 0 a 100% de velocidad en un instante y que la adherencia de las ruedas no sea suficiente como para no derrapar con aceleración máxima. Por otro lado, en ocasiones podemos encontrarnos alguna curva con un radio muy grande que hace que el robot sea capaz de correr a su velocidad máxima. Así podemos interpretar que a partir de cierto radio, la curva se toma como si fuese recta.
 
 ## Perfiles de aceleración y deceleración/frenado
 
