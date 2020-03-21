@@ -191,13 +191,21 @@ Si el algoritmo que hemos diseñado lo permite, se empieza a acelerar justo ante
 
 (Motivos por los que ha de limitarse la aceleración y la frenada: caballito o derrape en aceleración; derrape en frenada)
 
-(Gráfica de aceleración y deceleración en una recta)
+<p align="center">
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/Velocidad_en_recta.png" width="600">
+</p>
 
-(Cálculo experimental de la aceleración)
+(Cálculo experimental de la aceleración. Ejemplo con la deceleración. Similar para la aceleración)
 
-(Gráfica de cálculo de aceleración en recta)
+<p align="center">
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/Test_aceleracion.png" width="450">
+</p>
 
 (Consecuencias de que los motores y las ruedas no sean idénticos: aceleración y frenada límites diferentes para cada uno; la aceleración/frenada se ve limitada por el peor de los dos casos, en curva podría haber una ligera diferencia según el sentido de giro)
+
+<p align="center">
+<img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/Velocidad_en_curva.png" width="600">
+</p>
 
 (Enlazar charla de Javi de Malakabot)
 
