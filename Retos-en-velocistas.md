@@ -1,5 +1,3 @@
-[PÁGINA EN CONSTRUCCIÓN]
-
 En esta página se recogen las ideas para la resolución de los retos planteados en la prueba de velocistas.
 Las ideas han sido propuestas en la [charla/hackaton de la OSHWDem 2019](https://github.com/Resaj/mis-presentaciones/tree/master/2019-11-09-OSHWDem).
 
