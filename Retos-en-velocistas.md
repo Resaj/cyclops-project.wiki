@@ -157,8 +157,8 @@ Resulta lógico pensar que se debe acelerar al principio de una recta y decelera
 Las respuestas pueden parecer sencillas, pero la resolución del problema no lo es tanto. Por un lado, tenemos un algoritmo PID para el seguimiento de línea, el cual realiza un control de la velocidad angular del robot. Ahora tenemos que conseguir un control de la velocidad lineal con otro PID.
 
 El PID para el control de la velocidad lineal se puede aplicar de dos maneras:
- - Un PID para controlar la velocidad de cada motor
- - O un PID para controlar la velocidad lineal del robot
+- Un PID para controlar la velocidad de cada motor
+- O un PID para controlar la velocidad lineal del robot
 
 El caso más simple es el PID para controlar la velocidad lineal del robot, ya que es un solo PID y calcula la velocidad conjunta de ambos motores. De lo contrario habría que tomar la velocidad de cada motor por separado y calcular cada una en función de las velocidades lineal y angular del robot. A diferencia del PID de velocidad angular, que bastaría con que fuese PD y no regulase la parte integral, el PID de velocidad lineal podría prescindir de la parte derivativa, quedando un algoritmo PI.
 
@@ -189,25 +189,42 @@ En este apartado se tratarán de determinar las zonas de aceleración y frenada 
 
 Si el algoritmo que hemos diseñado lo permite, se empieza a acelerar justo antes de detectar la recta, ya que para detectar la recta con los encoders es probable que el robot tenga que estar completamente dentro de la recta y haber transcurrido cierta distancia para determinar que es recta y no curva. En el caso de la frenada, hay que guiarse por el comienzo de la recta y empezar a frenar pasada cierta distancia, en función de lo que se haya reconocido y de las limitaciones de frenada que tengamos según lo que se verá a continuación.
 
-(Motivos por los que ha de limitarse la aceleración y la frenada: caballito o derrape en aceleración; derrape en frenada)
+Los motivos por los que ha de limitarse la aceleración/deceleración son los siguientes:
+- Caballito por aceleración excesiva: se levanta el morro del robot y deja de leer la línea, lo que puede hacer que se salga de la pista
+- Derrape en aceleración: las ruedas patinan porque se aplica una fuerza excesiva y el robot pierde la referencia de posición
+- Derrape en frenada: las ruedas patinan porque su adherencia no es suficientemente buena para la deceleración aplicada, debido a la velocidad y el peso del robot
+
+En la siguiente imagen se muestra el perfil de velocidad lineal que tiene que aplicarse en una recta en función de la distancia recorrida:
 
 <p align="center">
 <img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/Velocidad_en_recta.png" width="600">
 </p>
 
-(Cálculo experimental de la aceleración. Ejemplo con la deceleración. Similar para la aceleración)
+En la gráfica se puede observar que el robot lleva una velocidad constante en las curvas. Al llegar a la zona de recta acelera para alcanzar la velocidad deseada y frena antes de llegar a la siguiente curva. La aceleración y deceleración máximas no son iguales; se corresponden con la derivada de las pendientes de subida y bajada en la zona de recta, respectivamente. Vamos a denominarlas "a_máx" y "dec_máx"
+
+El cálculo de la aceleración y deceleración máximas se puede realizar de manera experimental. Pongamos como ejemplo la deceleración. En la siguiente gráfica podemos ver que si ponemos el robot a correr en una recta larga a velocidad máxima y le ordenamos que empiece a frenar con deceleración 0 y la vamos aumentando en cada ciclo (gráfica inferior), llegará un momento en que la velocidad lineal (gráfica superior) caerá en picado porque los motores se bloquean. En ese punto encontraremos la deceleración máxima permitida para nuestro robot.
 
 <p align="center">
 <img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/Test_aceleracion.png" width="450">
 </p>
 
-(Consecuencias de que los motores y las ruedas no sean idénticos: aceleración y frenada límites diferentes para cada uno; la aceleración/frenada se ve limitada por el peor de los dos casos, en curva podría haber una ligera diferencia según el sentido de giro)
+En el caso del cálculo de la aceleración, además del derrape, se tendrá en cuenta el momento en el que se levanta el morro del robot. Para ello puede ser útil utilizar un giróscopo o hacer una simple detección en la que interpretemos que si ninguno de los sensores de línea ve blanco, es que el morro se ha levantado.
+
+Es importante señalar que la aceleración y deceleración máximas vienen limitadas por la adherencia de las ruedas. Por tanto, a medida que se vayan ensuciando, estos valores se verán más limitados y será necesario no apurar y hacer un reestimación sobre la marcha si se pretende llegar al límite.
+
+Otro efecto indeseado son las posibles diferencias en las aceleraciones/deceleraciones límite de cada una de las ruedas debidas a la adherencia, ya sea por defectos en las mismas, diferencia de tratamiento o de suciedad, mala distribución de pesos en el robot, etc. Esto provoca que en aceleración y deceleración tengamos dos casos máximos, uno para cada rueda, y que las máximas totales del robot se vean limitadas por los peores casos.
+
+Ahora supongamos que el robot circula por una recta a una velocidad constante y que se encuentra con una curva a derecha. Como se muestra en la siguiente gráfica, el motor izquierdo deberá ir más rápido, mientras que el derecho irá más despacio. De esta manera se mantiene la velocidad lineal, siempre y cuando la velocidad del motor que va más rápido no se vea limitada por la velocidad máxima que es capaz de alcanzar el robot.
 
 <p align="center">
 <img src="https://github.com/Resaj/cyclops-project/blob/master/images/Wiki/Velocidad_en_curva.png" width="600">
 </p>
 
-(Enlazar charla de Javi de Malakabot)
+Lo que se pretende ver con esta gráfica es que ambas velocidades deben ir simétricas a la velocidad media constante a la que circula el robot para que éste pueda seguir la línea centrado y sin perder velocidad. Por lo tanto, al trazar una curva la pendiente de aceleración de la rueda izquierda debe ser igual que la de deceleración de la rueda derecha; y la pendiente de deceleración de la rueda izquierda debe ser igual que la de aceleración de la rueda derecha. Esto quiere decir que deberemos tomar el peor caso (el más lento en subir o bajar) en cada una de las parejas y limitar el otro dándole el valor negado del que lo limita.
+
+Todo este procedimiento es experimental y los valores tomados variarán en función de las condiciones del robot, la pista, la temperatura, etc. Por lo que, como se comentaba anteriormente, sería una buena idea incorporar algún algoritmo de cálculo dinámico de los parámetros durante la carrera.
+
+Adicionalmente, se puede recurrir a la [charla impartida por Javier Baliñas en Granabot 2018](https://github.com/supernudo/my_talks/tree/master/20180512_granabot2018_guia_practica_motores_robot), donde se indica cómo elegir la reductora de los motores para una buena relación de aceleración y velocidad máximas, y así saber si hemos elegido bien la reductora de los motores de entre todas las disponibles.
 
 ## Cómo medir tiempos para su optimización
 Para poder medir los tiempos por vuelta y optimizarlos, se puede recurrir a diversos métodos, pero principalmente se puede distinguir entre dos:
